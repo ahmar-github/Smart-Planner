@@ -1,0 +1,41 @@
+{
+  "CompanyRules": {
+    "WeekendDays": ["Saturday", "Sunday"],
+    "PublicHolidays": ["2025-10-27"],
+    "MaxWeeklyHours": 40
+  },
+  "Routines": [
+    {
+      "RoutineDate": "2025-10-25",
+      "Shift": "Morning",
+      "RequiredRoles": ["Nurse", "Doctor"]
+    },
+    {
+      "RoutineDate": "2025-10-25",
+      "Shift": "Night",
+      "RequiredRoles": ["Nurse"]
+    }
+  ],
+  "Users": [
+    {
+      "UserID": 1,
+      "Name": "Alice",
+      "Role": "Nurse",
+      "Contract": {
+        "ContractType": "FullTime",
+        "AllowedShifts": ["Morning", "Night"],
+        "WeeklyHoursLimit": 40
+      },
+      "Wishes": {
+        "PreferShiftForWork": ["Morning"],
+        "PreferWorkingOnWeekendOrPublicHoliday": true,
+        "PreferWorkingWith": [2],
+        "Conflicts": [3,4],
+        "PreferNotAvailableOnDate": ["2025-10-10"],
+        "PreferredOffDays": ["Sunday"]
+      },
+      "PlannedHolidays": ["2025-10-07"],
+      "NotAvailableOnDay": "Saturday"
+    }
+  ]
+}
