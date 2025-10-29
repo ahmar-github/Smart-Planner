@@ -40,98 +40,403 @@ Example Input
 
       json
 {
+  "StartDate": "2025-01-01",
+  "EndDate": "2025-01-30",
+  "CompanyRules": {
+    "MaxWeeklyHours": 50,
+    "PublicHolidays": [
+      "2025-01-10",
+      "2025-01-20"
+    ],
+    "WeekendDays": [
+      "Saturday",
+      "Sunday"
+    ]
+  },
+  "Routines": [
+    {
+      "RoutineDate": "2025-01-01",
+      "Shift": "Morning",
+      "RequiredRoles": [
+        "Nurse",
+        "Engineer"
+      ]
+    },
+    {
+      "RoutineDate": "2025-01-01",
+      "Shift": "Evening",
+      "RequiredRoles": [
+        "Doctor",
+        "Driver"
+      ]
+    },
+    {
+      "RoutineDate": "2025-01-01",
+      "Shift": "Night",
+      "RequiredRoles": [
+        "Developer"
+      ]
+    },
+    {
+      "RoutineDate": "2025-01-02",
+      "Shift": "Morning",
+      "RequiredRoles": [
+        "Nurse",
+        "Engineer"
+      ]
+    },
+    {
+      "RoutineDate": "2025-01-02",
+      "Shift": "Evening",
+      "RequiredRoles": [
+        "Doctor",
+        "Driver"
+      ]
+    },
+    {
+      "RoutineDate": "2025-01-02",
+      "Shift": "Night",
+      "RequiredRoles": [
+        "Developer"
+      ]
+    },
+    {
+      "RoutineDate": "2025-01-03",
+      "Shift": "Morning",
+      "RequiredRoles": [
+        "Nurse",
+        "Engineer"
+      ]
+    },
+    {
+      "RoutineDate": "2025-01-03",
+      "Shift": "Evening",
+      "RequiredRoles": [
+        "Doctor",
+        "Driver"
+      ]
+    },
+    {
+      "RoutineDate": "2025-01-03",
+      "Shift": "Night",
+      "RequiredRoles": [
+        "Developer"
+      ]
+    }
+  ],
   "Users": [
     {
       "UserID": 1,
-      "Name": "Alice",
-      "Skills": ["Nurse"],
-      "WeeklyHoursLeft": 20,
-      "PreferShiftForWork": ["Morning"],
-      "NotAvailableOnDay": ["Sunday"],
-      "NotAvailableOnDate": [{"Date": "2025-10-14", "Shift": "Evening"}],
-      "PreferWith": [2],
-      "ConflictWith": [3]
+      "Name": "Alice Brown",
+      "Role": "Nurse",
+      "PlannedHolidays": [
+        "2025-01-10"
+      ],
+      "NotAvailableOnDay": "Sunday",
+      "Contract": {
+        "ContractType": "FullTime",
+        "AllowedShifts": [
+          "Morning",
+          "Evening"
+        ],
+        "WorkingDays": "Monday to Saturday",
+        "WeeklyHoursLimit": 40
+      },
+      "Wishes": {
+        "PreferShiftForWork": [
+          "Morning"
+        ],
+        "PreferWorkingWith": [
+          2
+        ],
+        "PreferWorkingOnWeekendOrPublicHoliday": false,
+        "PreferredOffDays": [
+          "Sunday"
+        ],
+        "PreferNotAvailableOnDate": [],
+        "Conflicts": []
+      }
     },
     {
       "UserID": 2,
-      "Name": "Bob",
-      "Skills": ["Nurse"],
-      "WeeklyHoursLeft": 18,
-      "PreferShiftForWork": ["Evening"],
-      "NotAvailableOnDay": ["Saturday"],
-      "NotAvailableOnDate": [],
-      "PreferWith": [1],
-      "ConflictWith": []
+      "Name": "Bob Smith",
+      "Role": "Engineer",
+      "PlannedHolidays": [],
+      "NotAvailableOnDay": "Saturday",
+      "Contract": {
+        "ContractType": "FullTime",
+        "AllowedShifts": [
+          "Morning",
+          "Evening"
+        ],
+        "WorkingDays": "Monday to Friday",
+        "WeeklyHoursLimit": 45
+      },
+      "Wishes": {
+        "PreferShiftForWork": [
+          "Morning"
+        ],
+        "PreferWorkingWith": [
+          1
+        ],
+        "PreferWorkingOnWeekendOrPublicHoliday": true,
+        "PreferredOffDays": [
+          "Saturday"
+        ],
+        "PreferNotAvailableOnDate": [],
+        "Conflicts": []
+      }
     },
     {
       "UserID": 3,
-      "Name": "Charlie",
-      "Skills": ["Technician"],
-      "WeeklyHoursLeft": 22,
-      "PreferShiftForWork": ["Night"],
-      "NotAvailableOnDay": [],
-      "NotAvailableOnDate": [{"Date": "2025-10-15", "Shift": "Night"}],
-      "PreferWith": [],
-      "ConflictWith": [1]
+      "Name": "Carol Johnson",
+      "Role": "Doctor",
+      "PlannedHolidays": [
+        "2025-01-20"
+      ],
+      "NotAvailableOnDay": "Friday",
+      "Contract": {
+        "ContractType": "FullTime",
+        "AllowedShifts": [
+          "Evening",
+          "Night"
+        ],
+        "WorkingDays": "Monday to Saturday",
+        "WeeklyHoursLimit": 40
+      },
+      "Wishes": {
+        "PreferShiftForWork": [
+          "Evening"
+        ],
+        "PreferWorkingWith": [
+          4
+        ],
+        "PreferWorkingOnWeekendOrPublicHoliday": true,
+        "PreferredOffDays": [
+          "Friday"
+        ],
+        "PreferNotAvailableOnDate": [],
+        "Conflicts": []
+      }
+    },
+    {
+      "UserID": 4,
+      "Name": "David Lee",
+      "Role": "Driver",
+      "PlannedHolidays": [],
+      "NotAvailableOnDay": "Wednesday",
+      "Contract": {
+        "ContractType": "PartTime",
+        "AllowedShifts": [
+          "Evening"
+        ],
+        "WorkingDays": "Monday to Friday",
+        "WeeklyHoursLimit": 24
+      },
+      "Wishes": {
+        "PreferShiftForWork": [
+          "Evening"
+        ],
+        "PreferWorkingWith": [
+          3
+        ],
+        "PreferWorkingOnWeekendOrPublicHoliday": false,
+        "PreferredOffDays": [
+          "Wednesday"
+        ],
+        "PreferNotAvailableOnDate": [],
+        "Conflicts": []
+      }
+    },
+    {
+      "UserID": 5,
+      "Name": "Emma Wilson",
+      "Role": "Developer",
+      "PlannedHolidays": [],
+      "NotAvailableOnDay": "Monday",
+      "Contract": {
+        "ContractType": "FullTime",
+        "AllowedShifts": [
+          "Night"
+        ],
+        "WorkingDays": "Tuesday to Sunday",
+        "WeeklyHoursLimit": 40
+      },
+      "Wishes": {
+        "PreferShiftForWork": [
+          "Night"
+        ],
+        "PreferWorkingWith": [],
+        "PreferWorkingOnWeekendOrPublicHoliday": true,
+        "PreferredOffDays": [
+          "Monday"
+        ],
+        "PreferNotAvailableOnDate": [],
+        "Conflicts": []
+      }
     }
-  ],
-
-  "Routines": [
-    {"Date": "2025-10-13", "Shift": "Morning", "Role": "Nurse"},
-    {"Date": "2025-10-13", "Shift": "Evening", "Role": "Nurse"},
-    {"Date": "2025-10-14", "Shift": "Night", "Role": "Technician"},
-    {"Date": "2025-10-15", "Shift": "Morning", "Role": "Nurse"}
-  ],
-
-  "CompanyRules": {
-    "MaxShiftsPerDay": 1,
-    "MaxHoursPerWeek": 40,
-    "MinRestHours": 8,
-    "SoftWeights": {
-      "preferred_shift": 10,
-      "prefer_with": 6,
-      "conflict_penalty": -8,
-      "availability": 9
-    }
-  }
-}
-      
+  ]
+}      
 
 
 Example Output
 
       json
 {
-  "Status": "OPTIMAL",
-  "Assignments": [
-    {
-      "Date": "2025-10-13",
-      "Shift": "Morning",
-      "Role": "Nurse",
-      "AssignedUser": {"UserID": 1, "Name": "Alice", "Score": 95.0}
-    },
-    {
-      "Date": "2025-10-13",
-      "Shift": "Evening",
-      "Role": "Nurse",
-      "AssignedUser": {"UserID": 2, "Name": "Bob", "Score": 90.0}
-    },
-    {
-      "Date": "2025-10-14",
-      "Shift": "Night",
-      "Role": "Technician",
-      "AssignedUser": {"UserID": 3, "Name": "Charlie", "Score": 88.0}
-    },
-    {
-      "Date": "2025-10-15",
-      "Shift": "Morning",
-      "Role": "Nurse",
-      "AssignedUser": {"UserID": 1, "Name": "Alice", "Score": 92.0}
-    }
-  ]
+    "Status": "OPTIMAL",
+    "Assignments": [
+        {
+            "Date": "2025-01-01",
+            "Shift": "Morning",
+            "Role": "Nurse",
+            "AssignedUser": {
+                "UserID": 1,
+                "Name": "Alice Brown",
+                "Score": 94.9
+            }
+        },
+        {
+            "Date": "2025-01-01",
+            "Shift": "Morning",
+            "Role": "Engineer",
+            "AssignedUser": {
+                "UserID": 2,
+                "Name": "Bob Smith",
+                "Score": 100.0
+            }
+        },
+        {
+            "Date": "2025-01-01",
+            "Shift": "Evening",
+            "Role": "Doctor",
+            "AssignedUser": {
+                "UserID": 3,
+                "Name": "Carol Johnson",
+                "Score": 94.9
+            }
+        },
+        {
+            "Date": "2025-01-01",
+            "Shift": "Evening",
+            "Role": "Driver",
+            "AssignedUser": {
+                "UserID": 4,
+                "Name": "David Lee",
+                "Score": 50.0
+            }
+        },
+        {
+            "Date": "2025-01-01",
+            "Shift": "Night",
+            "Role": "Developer",
+            "AssignedUser": {
+                "UserID": 5,
+                "Name": "Emma Wilson",
+                "Score": 94.9
+            }
+        },
+        {
+            "Date": "2025-01-02",
+            "Shift": "Morning",
+            "Role": "Nurse",
+            "AssignedUser": {
+                "UserID": 1,
+                "Name": "Alice Brown",
+                "Score": 94.9
+            }
+        },
+        {
+            "Date": "2025-01-02",
+            "Shift": "Morning",
+            "Role": "Engineer",
+            "AssignedUser": {
+                "UserID": 2,
+                "Name": "Bob Smith",
+                "Score": 100.0
+            }
+        },
+        {
+            "Date": "2025-01-02",
+            "Shift": "Evening",
+            "Role": "Doctor",
+            "AssignedUser": {
+                "UserID": 3,
+                "Name": "Carol Johnson",
+                "Score": 94.9
+            }
+        },
+        {
+            "Date": "2025-01-02",
+            "Shift": "Evening",
+            "Role": "Driver",
+            "AssignedUser": {
+                "UserID": 4,
+                "Name": "David Lee",
+                "Score": 74.7
+            }
+        },
+        {
+            "Date": "2025-01-02",
+            "Shift": "Night",
+            "Role": "Developer",
+            "AssignedUser": {
+                "UserID": 5,
+                "Name": "Emma Wilson",
+                "Score": 94.9
+            }
+        },
+        {
+            "Date": "2025-01-03",
+            "Shift": "Morning",
+            "Role": "Nurse",
+            "AssignedUser": {
+                "UserID": 1,
+                "Name": "Alice Brown",
+                "Score": 94.9
+            }
+        },
+        {
+            "Date": "2025-01-03",
+            "Shift": "Morning",
+            "Role": "Engineer",
+            "AssignedUser": {
+                "UserID": 2,
+                "Name": "Bob Smith",
+                "Score": 100.0
+            }
+        },
+        {
+            "Date": "2025-01-03",
+            "Shift": "Evening",
+            "Role": "Doctor",
+            "AssignedUser": {
+                "UserID": 3,
+                "Name": "Carol Johnson",
+                "Score": 50.0
+            }
+        },
+        {
+            "Date": "2025-01-03",
+            "Shift": "Evening",
+            "Role": "Driver",
+            "AssignedUser": {
+                "UserID": 4,
+                "Name": "David Lee",
+                "Score": 74.7
+            }
+        },
+        {
+            "Date": "2025-01-03",
+            "Shift": "Night",
+            "Role": "Developer",
+            "AssignedUser": {
+                "UserID": 5,
+                "Name": "Emma Wilson",
+                "Score": 94.9
+            }
+        }
+    ]
 }
-      
-
 
 Notes
   Works fully offline after installing dependencies
