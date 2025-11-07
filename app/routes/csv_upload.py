@@ -131,7 +131,7 @@ async def upload_and_validate(
     # --- Call Solver ---
     async with httpx.AsyncClient() as client:
         try:
-            response = await client.post("http://127.0.0.1:8000/solve", json=payload, timeout=120.0)
+            response = await client.post("http://127.0.0.1:8000/GenerateShiftPlans", json=payload, timeout=120.0)
             response.raise_for_status()
             return JSONResponse(content=response.json(), status_code=200)
         except httpx.HTTPError as e:

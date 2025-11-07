@@ -7,7 +7,7 @@ router = APIRouter()
 def root():
     return {"message": "CP-SAT Scheduler API. POST /solve with schedule JSON."}
 
-@router.post("/solve")
+@router.post("/GenerateShiftPlans")
 async def solve_endpoint(request: Request):
     try:
         data = await request.json()

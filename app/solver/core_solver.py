@@ -208,17 +208,18 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
     status = solver.Solve(model)
 
     # -------------------------------
-    # Extract and normalize results
+    # Extract assigned hours per user
     # -------------------------------
-    assigned_pairs = [
-        (uid, r["RID"])
-        for r in routines_expanded
-        for uid in eligible.get(r["RID"], [])
-        if solver.Value(x[(uid, r["RID"])]) == 1
-    ]
-    vals = [pair_scores[(uid, rid)] for (uid, rid) in assigned_pairs] if assigned_pairs else [0]
-    min_raw, max_raw = min(vals), max(vals)
+    user_hours = defaultdict(int)
+    for r in routines_expanded:
+        rid = r["RID"]
+        for uid in eligible.get(rid, []):
+            if solver.Value(x[(uid, rid)]) == 1:
+                user_hours[uid] += HOURS_PER_SHIFT
 
+    # -------------------------------
+    # Extract assignments for output
+    # -------------------------------
     assignments = []
     for r in routines_expanded:
         rid = r["RID"]
@@ -226,10 +227,11 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
         for uid in eligible.get(rid, []):
             if solver.Value(x[(uid, rid)]) == 1:
                 u = next(uobj for uobj in users if uobj["UserID"] == uid)
-                raw = pair_scores.get((uid, rid), 0)
-                norm = 100.0 if max_raw == min_raw else (raw - min_raw) / (max_raw - min_raw) * 100
-                norm = max(50.0, min(norm, 100.0))
-                assigned_user = {"UserID": u["UserID"], "Name": u.get("Name"), "Score": round(norm, 1)}
+                assigned_user = {
+                    "UserID": u["UserID"],
+                    "Name": u.get("Name"),
+                    "Hours": user_hours[uid]  # <-- show working hours instead of score
+                }
                 break
         assignments.append({"Date": r["RoutineDate"], "Shift": r["Shift"], "Role": r["Role"], "AssignedUser": assigned_user})
 
