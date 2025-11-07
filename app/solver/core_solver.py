@@ -208,14 +208,20 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
     status = solver.Solve(model)
 
     # -------------------------------
-    # Extract assigned hours per user
+    # Extract assigned hours per user (weekly reset)
     # -------------------------------
-    user_hours = defaultdict(int)
+    user_week_hours = defaultdict(lambda: defaultdict(int))
+    user_latest_hours = defaultdict(int)
+
     for r in routines_expanded:
         rid = r["RID"]
+        r_date = parse_date(r["RoutineDate"])
+        week_key = r_date.isocalendar()[:2]
+
         for uid in eligible.get(rid, []):
             if solver.Value(x[(uid, rid)]) == 1:
-                user_hours[uid] += HOURS_PER_SHIFT
+                user_week_hours[uid][week_key] += HOURS_PER_SHIFT
+                user_latest_hours[(uid, week_key)] = user_week_hours[uid][week_key]
 
     # -------------------------------
     # Extract assignments for output
@@ -223,17 +229,26 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
     assignments = []
     for r in routines_expanded:
         rid = r["RID"]
+        r_date = parse_date(r["RoutineDate"])
+        week_key = r_date.isocalendar()[:2]
         assigned_user = None
+
         for uid in eligible.get(rid, []):
             if solver.Value(x[(uid, rid)]) == 1:
                 u = next(uobj for uobj in users if uobj["UserID"] == uid)
                 assigned_user = {
                     "UserID": u["UserID"],
                     "Name": u.get("Name"),
-                    "Hours": user_hours[uid]  # <-- show working hours instead of score
+                    "Hours": user_latest_hours.get((uid, week_key), 0)
                 }
                 break
-        assignments.append({"Date": r["RoutineDate"], "Shift": r["Shift"], "Role": r["Role"], "AssignedUser": assigned_user})
+
+        assignments.append({
+            "Date": r["RoutineDate"],
+            "Shift": r["Shift"],
+            "Role": r["Role"],
+            "AssignedUser": assigned_user
+        })
 
     # Final output
     return {"Status": solver.StatusName(status), "Assignments": assignments}
