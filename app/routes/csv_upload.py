@@ -17,7 +17,7 @@ def parse_csv(file_content: str, file_name: str):
             errors.append(f"Error parsing row {idx} in '{file_name}': {e}")
     return data, errors
 
-@router.post("/upload-csv")
+@router.post("/GenerateShiftPlansfromcsv")
 async def upload_and_validate(
     company_rules: UploadFile = File(...),
     routines: UploadFile = File(...),
