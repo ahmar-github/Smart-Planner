@@ -16,11 +16,22 @@
 <body>
   <div class="main-content">
     <h1>Smart Planner</h1>
+ <div class="upload-row">
+      <label class="custom-file">
+        <input type="file" id="rulesFile">
+        <span class="custom-file-text">Company Rules</span>
+      </label>
 
-    <div class="upload-row">
-      <input type="file" id="rulesFile" />
-      <input type="file" id="routinesFile" />
-      <input type="file" id="usersFile" />
+      <label class="custom-file">
+        <input type="file" id="routinesFile">
+        <span class="custom-file-text">Routine File</span>
+      </label>
+
+      <label class="custom-file">
+        <input type="file" id="usersFile">
+        <span class="custom-file-text">User File</span>
+      </label>
+
       <button id="parseBtn">Parse & Show Table</button>
     </div>
 

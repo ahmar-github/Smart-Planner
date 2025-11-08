@@ -22,6 +22,7 @@ h1 {
   padding: 25px 30px;
 }
 
+/* Upload Row */
 .upload-row {
   display: flex;
   justify-content: center;
@@ -30,25 +31,64 @@ h1 {
   margin-bottom: 25px;
 }
 
-.upload-row input[type="file"], #parseBtn {
+/* File buttons with gradient border */
+.upload-row label.custom-file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 10px 15px;
-  border-radius: 6px;
-  border: 1px solid #cbd5e1;
-  background-color: #fff;
+  border-radius: 8px;
   cursor: pointer;
+  font-weight: 600;
+  min-width: 150px;
+  text-align: center;
+  color: white; /* text color */
+  background: white; /* inner background */
+  z-index: 0;
   transition: all 0.25s ease;
 }
 
-.upload-row input[type="file"]:hover {
-  border-color: #2563eb;
-  box-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
+/* Gradient border */
+.upload-row label.custom-file::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(90deg, #2563eb, #1e40af);
+  border-radius: 10px; /* slightly bigger than button */
+  z-index: -1;
 }
 
+/* Hover effect */
+.upload-row label.custom-file:hover {
+  color: white;
+  background: linear-gradient(90deg, #2563eb, #1e40af); /* full gradient on hover */
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.upload-row label.custom-file input[type="file"] {
+  display: none; /* hide actual file input */
+}
+
+/* Custom text for selected file */
+.custom-file-text {
+  pointer-events: none;
+}
+
+
+/* Parse Button */
 #parseBtn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
   background: linear-gradient(90deg, #2563eb, #1e40af);
   color: #fff;
-  border: none;
   font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
 }
 
 #parseBtn:hover {
@@ -79,12 +119,6 @@ table.dataTable tbody tr:hover {
 }
 
 /* Search Box */
-.dataTables_wrapper .dataTables_filter {
-  float: left !important;
-  text-align: left;
-  margin-bottom: 15px;
-}
-
 .dataTables_wrapper .dataTables_filter input.custom-search {
   width: 260px;
   padding: 10px 15px 10px 38px;
@@ -107,21 +141,20 @@ table.dataTable tbody tr:hover {
   outline: none;
 }
 
-/* Entries Dropdown */
-.dataTables_wrapper .dataTables_length {
-  float: left;
-  margin-bottom: 15px;
-}
-
+/* Length Menu */
 .dataTables_wrapper .dataTables_length select {
-  padding: 8px 12px;
-  border-radius: 6px;
-  border: 1px solid #cbd5e1;
-  background-color: #fff;
-  transition: 0.25s;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(90deg, #2563eb, #1e40af);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
 }
 
+.dataTables_wrapper .dataTables_length select:hover,
 .dataTables_wrapper .dataTables_length select:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+  background: linear-gradient(90deg, #1e3a8a, #1e40af);
+  outline: none;
 }
