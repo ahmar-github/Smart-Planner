@@ -1,21 +1,102 @@
-/* General Table Container Adjustments */
+/* === Base Layout === */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f1f5f9;
+  margin: 0;
+  padding: 20px;
+}
+
+.main-content {
+  max-width: 1100px;
+  margin: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+  padding: 25px 30px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #1e40af;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+h2 {
+  color: #2563eb;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #e0efff;
+  padding-bottom: 5px;
+  font-size: 1.4em;
+  font-weight: 600;
+}
+
+/* === Upload Row === */
+.upload-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.custom-file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #2563eb, #1e40af);
+  color: white;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  min-width: 180px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.custom-file input[type="file"] {
+  display: none;
+}
+
+.custom-file-text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.custom-file:hover {
+  background: linear-gradient(90deg, #1e3a8a, #1e40af);
+  transform: translateY(-1px);
+}
+
+/* === Parse Button === */
+#parseBtn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(90deg, #10b981, #059669);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+#parseBtn:hover {
+  background: linear-gradient(90deg, #059669, #047857);
+  transform: translateY(-1px);
+}
+
+/* === Tables === */
 .table-container {
   margin-top: 25px;
   overflow-x: auto;
-  background: #f9fafb;
-  padding: 15px;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
-/* Table Headings */
-.table-container h2 {
-  color: #1e3a8a;
-  font-weight: 700;
-  margin-bottom: 15px;
-}
-
-/* DataTables Style */
 table.dataTable thead th {
   background-color: #2563eb !important;
   color: white !important;
@@ -26,45 +107,141 @@ table.dataTable thead th {
 table.dataTable tbody td {
   text-align: center;
   vertical-align: middle;
-  padding: 8px 10px;
 }
 
 table.dataTable tbody tr:hover {
   background-color: #e0efff;
 }
 
-/* Make DataTables responsive with scroll */
-table.dataTable {
-  width: 100% !important;
+/* === DataTables Layout === */
+.dataTables_wrapper .top-wrapper {
+  display: flex;
+  justify-content: space-between; /* search left, length right */
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-/* Separate tables with margin */
-#dataTable {
-  margin-bottom: 40px;
+.dataTables_wrapper .bottom-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  gap: 5px;
 }
 
-#userSummaryTable {
-  margin-bottom: 40px;
+/* Search Box */
+.custom-search,
+.dataTables_filter input {
+  width: 250px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background-color: #fff;
+  font-size: 14px;
+  color: #1e293b;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  transition: all 0.2s ease;
 }
 
-/* Optional: Highlight "View Details" buttons */
-.user-details-btn {
-  padding: 5px 10px;
-  border-radius: 6px;
-  border: none;
-  background: linear-gradient(90deg, #2563eb, #1e40af);
-  color: #fff;
+.custom-search:focus,
+.dataTables_filter input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  outline: none;
+}
+
+/* Length Menu */
+.dataTables_length select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #1e40af;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s ease;
 }
 
-.user-details-btn:hover {
-  background: linear-gradient(90deg, #1e3a8a, #1e40af);
-  transform: translateY(-1px);
+/* Pagination */
+.dataTables_paginate .paginate_button {
+  padding: 6px 12px;
+  margin: 2px;
+  border-radius: 6px;
+  color: #1e40af !important;
+  cursor: pointer;
 }
 
-/* Scrollable DataTables wrapper for long content */
-.dataTables_wrapper {
-  overflow-x: auto;
+.dataTables_paginate .paginate_button.current {
+  background: linear-gradient(90deg, #2563eb, #1e40af);
+  color: #fff !important;
+}
+
+.dataTables_paginate .paginate_button:hover:not(.current) {
+  background-color: #e0efff;
+}
+
+/* Scrollable child row table */
+.child-row-container {
+  padding: 10px;
+  background: #f9fafb;
+  border-radius: 8px;
+  max-height: 100px;       /* Fixed height */
+  overflow-y: auto;        /* Scroll if content overflows */
+}
+
+.child-row-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.child-row-container th {
+  background: #2563eb;
+  color: white;
+  padding: 8px;
+  text-align: center;
+}
+
+.child-row-container td {
+  padding: 6px;
+  text-align: center;
+}
+
+/* === Modal === */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0,0,0,0.4);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 800px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease;
+}
+
+.close-modal {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+  color: #1e3a8a;
+}
+
+.close-modal:hover {
+  color: #dc2626;
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.95);}
+  to {opacity: 1; transform: scale(1);}
 }

@@ -1,16 +1,34 @@
-$(document).ready(function() {
+$(document).ready(function () {
+  const apiUrl = "http://127.0.0.1:8000/GenerateShiftPlansfromcsv";
   const shiftOrder = { "Morning": 1, "Evening": 2, "Night": 3 };
+  // Hide results initially, show placeholder
+  $("#resultsSection").hide();
+  $("#placeholderMessage").show();
 
-  $.fn.dataTable.ext.order['shift-order'] = function(settings, col) {
-    return this.api().column(col, { order: 'index' }).nodes().map(td => shiftOrder[$(td).text()] || 99);
+
+  // === Custom sorting for shift column ===
+  $.fn.dataTable.ext.order["shift-order"] = function (settings, col) {
+    return this.api()
+      .column(col, { order: "index" })
+      .nodes()
+      .map(td => shiftOrder[$(td).text()] || 99);
   };
 
-  const apiUrl = "http://127.0.0.1:8000/GenerateShiftPlansfromcsv";
+  // === Show file tick mark when uploaded ===
+  $(".custom-file input[type='file']").on("change", function () {
+    const fileName = this.files[0]?.name || "No file chosen";
+    $(this).siblings(".custom-file-text").html(`
+      <i class="fa fa-check-circle" style="color:white"></i> ${fileName}
+    `);
+  });
 
-  $('#parseBtn').click(async function() {
-    const rulesFile = $('#rulesFile')[0].files[0];
-    const routinesFile = $('#routinesFile')[0].files[0];
-    const usersFile = $('#usersFile')[0].files[0];
+  // === Handle form submission ===
+  $("#uploadForm").on("submit", async function (e) {
+    e.preventDefault();
+
+    const rulesFile = $("#rulesFile")[0].files[0];
+    const routinesFile = $("#routinesFile")[0].files[0];
+    const usersFile = $("#usersFile")[0].files[0];
 
     if (!rulesFile || !routinesFile || !usersFile) {
       alert("Please upload all three CSV files first!");
@@ -18,33 +36,21 @@ $(document).ready(function() {
     }
 
     const formData = new FormData();
-    formData.append('company_rules', rulesFile);
-    formData.append('routines', routinesFile);
-    formData.append('users', usersFile);
+    formData.append("company_rules", rulesFile);
+    formData.append("routines", routinesFile);
+    formData.append("users", usersFile);
 
-    $('#parseBtn').prop('disabled', true).text('Processing...');
+    $("#parseBtn").prop("disabled", true).text("Processing...");
 
     try {
-      const response = await fetch(apiUrl, {
-        method: 'POST',
-        body: formData
-      });
+      const res = await fetch(apiUrl, { method: "POST", body: formData });
+      if (!res.ok) throw new Error(await res.text());
+      const data = await res.json();
 
-      if (!response.ok) {
-        const err = await response.text();
-        throw new Error(`Server error: ${err}`);
-      }
+      if (!data.Assignments) throw new Error("Invalid response from API.");
 
-      const jsonData = await response.json();
-
-      if (!jsonData.Assignments || !Array.isArray(jsonData.Assignments)) {
-        alert("Invalid response format from backend");
-        console.error(jsonData);
-        return;
-      }
-
-      // ---------------- Main Table ----------------
-      const tableData = jsonData.Assignments.map(a => [
+      // === Main Table (Assignments) ===
+      const tableData = data.Assignments.map(a => [
         a.Date,
         a.Shift,
         a.Role,
@@ -52,46 +58,25 @@ $(document).ready(function() {
         a.AssignedUser ? a.AssignedUser.Hours : "-"
       ]);
 
-      if ($.fn.dataTable.isDataTable('#dataTable')) {
-        $('#dataTable').DataTable().destroy();
-        $('#dataTable').empty();
-      }
+      initDataTable("#dataTable", tableData, [
+        "Date",
+        "Shift",
+        "Role",
+        "Assigned User",
+        "Hours Worked"
+      ], { shiftOrder: true });
 
-      $('#dataTable').DataTable({
-        data: tableData,
-        columns: [
-          { title: "Date" },
-          { title: "Shift" },
-          { title: "Role" },
-          { title: "Assigned User" },
-          { title: "Hours Worked" }
-        ],
-        responsive: true,
-        scrollY: "400px",
-        scrollCollapse: true,
-        paging: false,
-        info: false,
-        order: [[0, 'asc'], [1, 'asc']],
-        columnDefs: [{ targets: 1, orderDataType: 'shift-order' }],
-        dom: 'flrt',
-        initComplete: function() {
-          $('#dataTable_filter input')
-            .addClass('custom-search')
-            .attr('placeholder', 'Search Smart Planner...');
-        }
-      });
-
-      // ---------------- User Summary ----------------
-      // Aggregate hours per user
+      // === User Summary Table ===
       const userMap = {};
-      jsonData.Assignments.forEach(a => {
-        if (a.AssignedUser) {
-          const name = a.AssignedUser.Name;
-          if (!userMap[name]) userMap[name] = { totalHours: 0, totalShifts: 0, assignments: [] };
-          userMap[name].totalHours += a.AssignedUser.Hours || 0;
-          userMap[name].totalShifts += 1;
-          userMap[name].assignments.push(a);
+      data.Assignments.forEach(a => {
+        if (!a.AssignedUser) return;
+        const name = a.AssignedUser.Name;
+        if (!userMap[name]) {
+          userMap[name] = { totalHours: 0, totalShifts: 0, assignments: [] };
         }
+        userMap[name].totalHours += a.AssignedUser.Hours || 0;
+        userMap[name].totalShifts++;
+        userMap[name].assignments.push(a);
       });
 
       const summaryData = Object.entries(userMap).map(([name, info]) => [
@@ -101,67 +86,96 @@ $(document).ready(function() {
         `<button class="viewDetailsBtn" data-user='${JSON.stringify(info.assignments)}'>View Details</button>`
       ]);
 
-      if ($.fn.dataTable.isDataTable('#userSummaryTable')) {
-        $('#userSummaryTable').DataTable().destroy();
-        $('#userSummaryTable').empty();
-      }
+      initDataTable("#userSummaryTable", summaryData, [
+        "User",
+        "Total Shifts",
+        "Total Hours",
+        "Details"
+      ]);
 
-      $('#userSummaryTable').DataTable({
-        data: summaryData,
-        columns: [
-          { title: "User" },
-          { title: "Total Shifts" },
-          { title: "Total Hours" },
-          { title: "Details" }
-        ],
-        responsive: true,
-        scrollY: "300px",
-        scrollCollapse: true,
-        paging: false,
-        info: false,
-        dom: 'flrt'
-      });
-
-      // ---------------- User Details Table ----------------
-      $(document).on('click', '.viewDetailsBtn', function() {
-        const assignments = JSON.parse($(this).attr('data-user'));
-        const detailsData = assignments.map(a => {
-          const day = new Date(a.Date).toLocaleDateString('en-US', { weekday: 'long' });
-          return [
-            a.Date,
-            day,
-            a.Shift,
-            a.AssignedUser ? a.AssignedUser.Hours : "-"
-          ];
-        });
-
-        if ($.fn.dataTable.isDataTable('#userDetailsTable')) {
-          $('#userDetailsTable').DataTable().destroy();
-          $('#userDetailsTable').empty();
-        }
-
-        $('#userDetailsTable').DataTable({
-          data: detailsData,
-          columns: [
-            { title: "Date" },
-            { title: "Day" },
-            { title: "Shift" },
-            { title: "Hours Worked" }
-          ],
-          responsive: true,
-          scrollY: "300px",
-          scrollCollapse: true,
-          paging: false,
-          info: false,
-          dom: 'flrt'
-        });
-      });
-
-    } catch (error) {
-      console.error(error);
-      alert("Error: " + error.message);
-    } finally {
-      $('#parseBtn').prop('disabled', false).text('Parse & Show Table');
+      $("#parseBtn").prop("disabled", false).text("Generate Schedule");
+    } catch (err) {
+      console.error(err);
+      alert("Error processing files: " + err.message);
+      $("#parseBtn").prop("disabled", false).text("Generate Schedule");
     }
+  });
+
+  // === Inline Details Expand Button ===
+  $(document).on("click", ".viewDetailsBtn", function () {
+    const tr = $(this).closest("tr");
+    const table = $("#userSummaryTable").DataTable();
+    const row = table.row(tr);
+
+    if (row.child.isShown()) {
+      row.child.hide();
+      tr.removeClass("shown");
+    } else {
+      const assignments = JSON.parse($(this).attr("data-user"));
+     const detailsHtml = `
+  <div class="child-row-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Day</th>
+          <th>Shift</th>
+          <th>Hours Worked</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${assignments
+          .map(a => {
+            const day = new Date(a.Date).toLocaleDateString("en-US", { weekday: "long" });
+            return `
+              <tr>
+                <td>${a.Date}</td>
+                <td>${day}</td>
+                <td>${a.Shift}</td>
+                <td>${a.AssignedUser?.Hours || "-"}</td>
+              </tr>`;
+          })
+          .join("")}
+      </tbody>
+    </table>
+  </div>
+      `;
+      row.child(detailsHtml).show();
+      tr.addClass("shown");
+    }
+  });
+
+  // === Utility: Initialize DataTable ===
+  function initDataTable(selector, data, columns, opts = {}) {
+    if ($.fn.dataTable.isDataTable(selector)) {
+      $(selector).DataTable().destroy();
+      $(selector).empty();
+    }
+
+    $(selector).DataTable({
+      data: data,
+      columns: columns.map(title => ({ title })),
+      responsive: true,
+      scrollY: "400px",
+      scrollCollapse: true,
+      paging: true,
+      info: false,
+      order: opts.shiftOrder ? [[0, "asc"], [1, "asc"]] : [],
+      columnDefs: opts.shiftOrder
+        ? [{ targets: 1, orderDataType: "shift-order" }]
+        : [],
+      dom: '<"top-wrapper"l f>rt<"bottom-wrapper"p>',
+      initComplete: function () {
+        $(`${selector}_filter input`)
+          .attr("placeholder", "Search...")
+          .addClass("custom-search");
+      }
+    });
+  }
+
+  // === Modal Close ===
+  $(".close-modal").on("click", () => $("#detailsModal").hide());
+  $(window).on("click", e => {
+    if ($(e.target).is("#detailsModal")) $("#detailsModal").hide();
   });
 });

@@ -5,62 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Smart Planner</title>
 
-  <!-- External CDN Styles -->
+  <!-- DataTables CSS -->
   <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.min.css" />
   <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.3.0/css/buttons.dataTables.min.css" />
 
-  <!-- Local CSS -->
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  
   <link rel="stylesheet" href="/static/style.css" />
 </head>
-
 <body>
   <div class="main-content">
     <h1>Smart Planner</h1>
 
-    <div class="upload-row">
-      <label class="custom-file">
-        <input type="file" id="rulesFile">
-        <span class="custom-file-text">Company Rules</span>
-      </label>
+    <!-- Upload Form -->
+    <form id="uploadForm">
+      <div class="upload-row">
+        <label class="custom-file">
+          <input type="file" id="rulesFile" />
+          <span class="custom-file-text">
+            <i class="fa fa-upload"></i> Company Rules
+          </span>
+        </label>
 
-      <label class="custom-file">
-        <input type="file" id="routinesFile">
-        <span class="custom-file-text">Routine File</span>
-      </label>
+        <label class="custom-file">
+          <input type="file" id="routinesFile" />
+          <span class="custom-file-text">
+            <i class="fa fa-upload"></i> Routine File
+          </span>
+        </label>
 
-      <label class="custom-file">
-        <input type="file" id="usersFile">
-        <span class="custom-file-text">User File</span>
-      </label>
+        <label class="custom-file">
+          <input type="file" id="usersFile" />
+          <span class="custom-file-text">
+            <i class="fa fa-upload"></i> User File
+          </span>
+        </label>
 
-      <button id="parseBtn">Parse & Show Table</button>
-    </div>
+        <button id="parseBtn" type="submit">
+          <i class="fa fa-play"></i> Generate Sechduling
+        </button>
+      </div>
+    </form>
 
-    <!-- Main Assignments Table -->
+    <!-- Tables -->
     <div class="table-container">
       <h2>All Assignments</h2>
       <table id="dataTable" class="display nowrap" style="width:100%"></table>
     </div>
 
-    <!-- User Summary Table -->
     <div class="table-container">
       <h2>User Summary</h2>
       <table id="userSummaryTable" class="display nowrap" style="width:100%"></table>
     </div>
+  </div>
 
-    <!-- User Details Table -->
-    <div class="table-container">
+  <!-- Modal for User Details -->
+  <div id="detailsModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
       <h2>User Details</h2>
       <table id="userDetailsTable" class="display nowrap" style="width:100%"></table>
     </div>
-
   </div>
 
-  <!-- External CDN Scripts -->
+  <!-- JS Libraries -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
 
-  <!-- Local JS -->
+  <!-- Custom JS -->
   <script src="/static/index.js"></script>
 </body>
 </html>
