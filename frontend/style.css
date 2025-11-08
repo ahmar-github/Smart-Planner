@@ -1,0 +1,127 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f1f5f9;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #1e40af;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.main-content {
+  max-width: 1100px;
+  margin: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+  padding: 25px 30px;
+}
+
+.upload-row {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.upload-row input[type="file"], #parseBtn {
+  padding: 10px 15px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.upload-row input[type="file"]:hover {
+  border-color: #2563eb;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
+}
+
+#parseBtn {
+  background: linear-gradient(90deg, #2563eb, #1e40af);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+}
+
+#parseBtn:hover {
+  background: linear-gradient(90deg, #1e3a8a, #1e40af);
+  transform: translateY(-1px);
+}
+
+/* Table Container */
+.table-container {
+  margin-top: 25px;
+  overflow-x: auto;
+}
+
+table.dataTable thead th {
+  background-color: #2563eb !important;
+  color: white !important;
+  text-align: center;
+  font-weight: 600;
+}
+
+table.dataTable tbody td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+table.dataTable tbody tr:hover {
+  background-color: #e0efff;
+}
+
+/* Search Box */
+.dataTables_wrapper .dataTables_filter {
+  float: left !important;
+  text-align: left;
+  margin-bottom: 15px;
+}
+
+.dataTables_wrapper .dataTables_filter input.custom-search {
+  width: 260px;
+  padding: 10px 15px 10px 38px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%237181a1" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.415l-3.85-3.85zm-5.242 1.156a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: 12px center;
+  background-size: 16px;
+  font-size: 14px;
+  color: #1e293b;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  transition: all 0.25s ease;
+}
+
+.dataTables_wrapper .dataTables_filter input.custom-search:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+  outline: none;
+}
+
+/* Entries Dropdown */
+.dataTables_wrapper .dataTables_length {
+  float: left;
+  margin-bottom: 15px;
+}
+
+.dataTables_wrapper .dataTables_length select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background-color: #fff;
+  transition: 0.25s;
+}
+
+.dataTables_wrapper .dataTables_length select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
