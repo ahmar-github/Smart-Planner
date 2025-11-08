@@ -210,24 +210,27 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
     # -------------------------------
     # Extract assigned hours per user (weekly reset)
     # -------------------------------
+    # user_week_hours: { user_id: { (year, week): hours } }
     user_week_hours = defaultdict(lambda: defaultdict(int))
-    user_latest_hours = defaultdict(int)
 
-    for r in routines_expanded:
+    # iterate routines in chronological order so "Hours" reflects hours accumulated in that week up to that assignment
+    sorted_routines = sorted(routines_expanded, key=lambda x: parse_date(x["RoutineDate"]))
+
+    for r in sorted_routines:
         rid = r["RID"]
         r_date = parse_date(r["RoutineDate"])
-        week_key = r_date.isocalendar()[:2]
+        week_key = r_date.isocalendar()[:2]  # (year, week_number)
 
         for uid in eligible.get(rid, []):
             if solver.Value(x[(uid, rid)]) == 1:
+                # add hours for that user's current week
                 user_week_hours[uid][week_key] += HOURS_PER_SHIFT
-                user_latest_hours[(uid, week_key)] = user_week_hours[uid][week_key]
 
     # -------------------------------
-    # Extract assignments for output
+    # Extract assignments for output (include weekly hours)
     # -------------------------------
     assignments = []
-    for r in routines_expanded:
+    for r in sorted_routines:
         rid = r["RID"]
         r_date = parse_date(r["RoutineDate"])
         week_key = r_date.isocalendar()[:2]
@@ -236,10 +239,12 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
         for uid in eligible.get(rid, []):
             if solver.Value(x[(uid, rid)]) == 1:
                 u = next(uobj for uobj in users if uobj["UserID"] == uid)
+                # hours for that user in that ISO week
+                hours_this_week = user_week_hours.get(uid, {}).get(week_key, 0)
                 assigned_user = {
                     "UserID": u["UserID"],
                     "Name": u.get("Name"),
-                    "Hours": user_latest_hours.get((uid, week_key), 0)
+                    "Hours": hours_this_week
                 }
                 break
 

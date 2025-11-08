@@ -5,49 +5,87 @@ $(document).ready(function() {
     return this.api().column(col, { order: 'index' }).nodes().map(td => shiftOrder[$(td).text()] || 99);
   };
 
-  const jsonData = {
-    "Status": "OPTIMAL",
-    "Assignments": [
-        {"Date": "2025-01-01", "Shift": "Morning", "Role": "Nurse", "AssignedUser": {"UserID": 1, "Name": "Alice Brown", "Hours": 24}},
-        {"Date": "2025-01-01", "Shift": "Morning", "Role": "Engineer", "AssignedUser": {"UserID": 2, "Name": "Bob Smith", "Hours": 24}},
-        {"Date": "2025-01-01", "Shift": "Evening", "Role": "Doctor", "AssignedUser": {"UserID": 3, "Name": "Carol Johnson", "Hours": 24}},
-        {"Date": "2025-01-01", "Shift": "Evening", "Role": "Driver", "AssignedUser": {"UserID": 4, "Name": "David Lee", "Hours": 24}},
-        {"Date": "2025-01-01", "Shift": "Night", "Role": "Developer", "AssignedUser": {"UserID": 5, "Name": "Emma Wilson", "Hours": 24}},
-        {"Date": "2025-01-02", "Shift": "Morning", "Role": "Nurse", "AssignedUser": {"UserID": 1, "Name": "Alice Brown", "Hours": 24}},
-        {"Date": "2025-01-02", "Shift": "Morning", "Role": "Engineer", "AssignedUser": {"UserID": 2, "Name": "Bob Smith", "Hours": 24}},
-        {"Date": "2025-01-02", "Shift": "Evening", "Role": "Doctor", "AssignedUser": {"UserID": 3, "Name": "Carol Johnson", "Hours": 24}},
-        {"Date": "2025-01-02", "Shift": "Evening", "Role": "Driver", "AssignedUser": {"UserID": 4, "Name": "David Lee", "Hours": 24}},
-        {"Date": "2025-01-02", "Shift": "Night", "Role": "Developer", "AssignedUser": {"UserID": 5, "Name": "Emma Wilson", "Hours": 24}},
-        {"Date": "2025-01-03", "Shift": "Morning", "Role": "Nurse", "AssignedUser": {"UserID": 1, "Name": "Alice Brown", "Hours": 24}},
-        {"Date": "2025-01-03", "Shift": "Morning", "Role": "Engineer", "AssignedUser": {"UserID": 2, "Name": "Bob Smith", "Hours": 24}},
-        {"Date": "2025-01-03", "Shift": "Evening", "Role": "Doctor", "AssignedUser": {"UserID": 3, "Name": "Carol Johnson", "Hours": 24}},
-        {"Date": "2025-01-03", "Shift": "Evening", "Role": "Driver", "AssignedUser": {"UserID": 4, "Name": "David Lee", "Hours": 24}},
-        {"Date": "2025-01-03", "Shift": "Night", "Role": "Developer", "AssignedUser": {"UserID": 5, "Name": "Emma Wilson", "Hours": 24}}
-    ]
-  };
+  // Use this endpoint only
+  const apiUrl = "http://127.0.0.1:8000/GenerateShiftPlansfromcsv";
 
-  const tableData = jsonData.Assignments.map(a => [a.Date, a.Shift, a.Role, a.AssignedUser.Name]);
+  $('#parseBtn').click(async function() {
+    const rulesFile = $('#rulesFile')[0].files[0];
+    const routinesFile = $('#routinesFile')[0].files[0];
+    const usersFile = $('#usersFile')[0].files[0];
 
-  $('#dataTable').DataTable({
-    data: tableData,
-    columns: [
-      { title: "Date" },
-      { title: "Shift" },
-      { title: "Role" },
-      { title: "Name" }
-    ],
-    responsive: true,
-    scrollY: "400px",
-    scrollCollapse: true,
-    paging: false, // pagination removed
-    info: false, // info removed
-    order: [[0, 'asc'], [1, 'asc']],
-    columnDefs: [{ targets: 1, orderDataType: 'shift-order' }],
-    dom: 'flrt', // show only filter + length (list) + table
-    initComplete: function() {
-      $('#dataTable_filter input')
-        .addClass('custom-search')
-        .attr('placeholder', 'Search Smart Planner...');
+    if (!rulesFile || !routinesFile || !usersFile) {
+      alert("Please upload all three CSV files first!");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('company_rules', rulesFile);
+    formData.append('routines', routinesFile);
+    formData.append('users', usersFile);
+
+    $('#parseBtn').prop('disabled', true).text('Processing...');
+
+    try {
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        body: formData
+      });
+
+      if (!response.ok) {
+        const err = await response.text();
+        throw new Error(`Server error: ${err}`);
+      }
+
+      const jsonData = await response.json();
+
+      if (!jsonData.Assignments || !Array.isArray(jsonData.Assignments)) {
+        alert("Invalid response format from backend");
+        console.error(jsonData);
+        return;
+      }
+
+      const tableData = jsonData.Assignments.map(a => [
+        a.Date,
+        a.Shift,
+        a.Role,
+        a.AssignedUser ? a.AssignedUser.Name : "Unassigned",
+        a.AssignedUser ? a.AssignedUser.Hours : "-"
+      ]);
+
+      if ($.fn.dataTable.isDataTable('#dataTable')) {
+        $('#dataTable').DataTable().destroy();
+        $('#dataTable').empty();
+      }
+
+      $('#dataTable').DataTable({
+        data: tableData,
+        columns: [
+          { title: "Date" },
+          { title: "Shift" },
+          { title: "Role" },
+          { title: "Assigned User" },
+          { title: "Hours Worked" }
+        ],
+        responsive: true,
+        scrollY: "400px",
+        scrollCollapse: true,
+        paging: false,
+        info: false,
+        order: [[0, 'asc'], [1, 'asc']],
+        columnDefs: [{ targets: 1, orderDataType: 'shift-order' }],
+        dom: 'flrt',
+        initComplete: function() {
+          $('#dataTable_filter input')
+            .addClass('custom-search')
+            .attr('placeholder', 'Search Smart Planner...');
+        }
+      });
+
+    } catch (error) {
+      console.error(error);
+      alert("Error: " + error.message);
+    } finally {
+      $('#parseBtn').prop('disabled', false).text('Parse & Show Table');
     }
   });
 });
