@@ -5,7 +5,6 @@ $(document).ready(function () {
   $("#resultsSection").hide();
   $("#placeholderMessage").show();
 
-
   // === Custom sorting for shift column ===
   $.fn.dataTable.ext.order["shift-order"] = function (settings, col) {
     return this.api()
@@ -112,34 +111,49 @@ $(document).ready(function () {
       tr.removeClass("shown");
     } else {
       const assignments = JSON.parse($(this).attr("data-user"));
-     const detailsHtml = `
-  <div class="child-row-container">
-    <table>
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Day</th>
-          <th>Shift</th>
-          <th>Hours Worked</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${assignments
-          .map(a => {
-            const day = new Date(a.Date).toLocaleDateString("en-US", { weekday: "long" });
-            return `
+
+      // Define hours per shift
+      const shiftHoursMap = {
+        Morning: 8,
+        Evening: 8,
+        Night: 8
+      };
+
+      let totalHours = 0;
+
+      const detailsHtml = `
+        <div class="child-row-container">
+          <table>
+            <thead>
               <tr>
-                <td>${a.Date}</td>
-                <td>${day}</td>
-                <td>${a.Shift}</td>
-                <td>${a.AssignedUser?.Hours || "-"}</td>
-              </tr>`;
-          })
-          .join("")}
-      </tbody>
-    </table>
-  </div>
+                <th>Date</th>
+                <th>Day</th>
+                <th>Shift</th>
+                <th>Hours Worked</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${assignments.map(a => {
+                const day = new Date(a.Date).toLocaleDateString("en-US", { weekday: "long" });
+                const hours = shiftHoursMap[a.Shift] || 0;
+                totalHours += hours;
+                return `
+                  <tr>
+                    <td>${a.Date}</td>
+                    <td>${day}</td>
+                    <td>${a.Shift}</td>
+                    <td>${hours}</td>
+                  </tr>`;
+              }).join("")}
+              <tr style="font-weight:bold">
+                <td colspan="3">Total Hours</td>
+                <td>${totalHours}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       `;
+
       row.child(detailsHtml).show();
       tr.addClass("shown");
     }
