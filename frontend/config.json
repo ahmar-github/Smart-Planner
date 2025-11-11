@@ -1,0 +1,12 @@
+{
+  "css": [
+    "https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.min.css",
+    "https://cdn.datatables.net/buttons/2.3.0/css/buttons.dataTables.min.css",
+    "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+    "/static/style.css"
+  ],
+  "js": [
+    "https://code.jquery.com/jquery-3.7.1.min.js",
+    "https://cdn.datatables.net/2.0.8/js/dataTables.min.js"
+  ]
+}

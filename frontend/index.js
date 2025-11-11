@@ -1,4 +1,41 @@
-$(document).ready(function () {
+
+// Fetch config.json and dynamically load libraries
+fetch('/static/config.json')
+  .then(response => response.json())
+  .then(config => {
+    // === Load CSS ===
+    config.css.forEach(href => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    });
+
+    // === Load JS (wait for all to finish) ===
+    const scriptPromises = config.js.map(src => {
+      return new Promise(resolve => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.defer = true;
+        script.onload = resolve;
+        document.body.appendChild(script);
+      });
+    });
+
+    Promise.all(scriptPromises).then(() => {
+      console.log('✅ All external scripts loaded.');
+      initializeApp();  // <-- only now run jQuery logic
+    });
+  })
+  .catch(err => console.error('❌ Error loading config.json:', err));
+
+
+// === Main  logic ===
+function initializeApp() {
+  console.log('🚀 Smart Planner initialized.');
+
+  // Now jQuery is available safely
+  $(document).ready(function () {
   const apiUrl = "http://127.0.0.1:8000/GenerateShiftPlansfromcsv";
   const shiftOrder = { "Morning": 1, "Evening": 2, "Night": 3 };
   // Hide results initially, show placeholder
@@ -91,6 +128,8 @@ $(document).ready(function () {
         "Total Hours",
         "Details"
       ]);
+      $("#assignmentsHeading").show();
+      $("#userSummaryHeading").show();      
 
       $("#parseBtn").prop("disabled", false).text("Generate Schedule");
     } catch (err) {
@@ -193,3 +232,5 @@ $(document).ready(function () {
     if ($(e.target).is("#detailsModal")) $("#detailsModal").hide();
   });
 });
+
+}
