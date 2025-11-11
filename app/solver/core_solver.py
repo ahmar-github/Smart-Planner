@@ -208,43 +208,22 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
     status = solver.Solve(model)
 
     # -------------------------------
-    # Extract assigned hours per user (weekly reset)
+    # Extract assignments for output (per shift hours)
     # -------------------------------
-    # user_week_hours: { user_id: { (year, week): hours } }
-    user_week_hours = defaultdict(lambda: defaultdict(int))
-
-    # iterate routines in chronological order so "Hours" reflects hours accumulated in that week up to that assignment
     sorted_routines = sorted(routines_expanded, key=lambda x: parse_date(x["RoutineDate"]))
-
-    for r in sorted_routines:
-        rid = r["RID"]
-        r_date = parse_date(r["RoutineDate"])
-        week_key = r_date.isocalendar()[:2]  # (year, week_number)
-
-        for uid in eligible.get(rid, []):
-            if solver.Value(x[(uid, rid)]) == 1:
-                # add hours for that user's current week
-                user_week_hours[uid][week_key] += HOURS_PER_SHIFT
-
-    # -------------------------------
-    # Extract assignments for output (include weekly hours)
-    # -------------------------------
     assignments = []
+
     for r in sorted_routines:
         rid = r["RID"]
-        r_date = parse_date(r["RoutineDate"])
-        week_key = r_date.isocalendar()[:2]
         assigned_user = None
 
         for uid in eligible.get(rid, []):
             if solver.Value(x[(uid, rid)]) == 1:
                 u = next(uobj for uobj in users if uobj["UserID"] == uid)
-                # hours for that user in that ISO week
-                hours_this_week = user_week_hours.get(uid, {}).get(week_key, 0)
                 assigned_user = {
                     "UserID": u["UserID"],
                     "Name": u.get("Name"),
-                    "Hours": hours_this_week
+                    "Hours": HOURS_PER_SHIFT  # Updated: per shift hours
                 }
                 break
 
