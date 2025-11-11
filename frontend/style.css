@@ -113,55 +113,54 @@ table.dataTable tbody tr:hover {
   background-color: #e0efff;
 }
 
-/* === DataTables Layout === */
+/* === DataTables Search Box === */
+.dataTables_wrapper .dataTables_filter input.custom-search {
+  width: 250px !important;
+  padding: 10px 15px !important;
+  border-radius: 8px !important;
+  border: 1px solid #135bb3 !important;
+  background-color: #fff !important;
+  font-size: 14px !important;
+  color: #1e293b !important;
+  box-shadow: 0 1px 2px rgba(14, 124, 220, 0.05) !important;
+  transition: all 0.25s ease !important;
+}
+
+.dataTables_wrapper .dataTables_filter input.custom-search:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+  outline: none !important;
+}
+
+/* === DataTables Length Menu === */
+.dataTables_wrapper .dataTables_length select {
+  padding: 8px 12px !important;
+  border-radius: 8px !important;
+  border: 1px solid #cbd5e1 !important;
+  background: #fff !important;
+  color: #1e40af !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease !important;
+}
+
+.dataTables_wrapper .dataTables_length select:hover {
+  background-color: #e0efff !important;
+}
+
+.dataTables_wrapper .dataTables_length select:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+  outline: none !important;
+}
+
+/* === Optional: make Search and Length inline nicely === */
 .dataTables_wrapper .top-wrapper {
-  display: flex;
-  justify-content: space-between; /* search left, length right */
-  align-items: center;
-  margin-bottom: 10px;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.dataTables_wrapper .bottom-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 10px;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-/* Search Box */
-.custom-search,
-.dataTables_filter input {
-  width: 250px;
-  padding: 10px 15px;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  background-color: #fff;
-  font-size: 14px;
-  color: #1e293b;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-  transition: all 0.2s ease;
-}
-
-.custom-search:focus,
-.dataTables_filter input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-  outline: none;
-}
-
-/* Length Menu */
-.dataTables_length select {
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  background: #fff;
-  color: #1e40af;
-  font-weight: 600;
-  cursor: pointer;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
 }
 
 /* Pagination */
