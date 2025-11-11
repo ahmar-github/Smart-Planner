@@ -1,101 +1,101 @@
 UserID,Name,Role,PlannedHolidays,NotAvailableOnDay,ContractType,AllowedShifts,WorkingDays,WeeklyHoursLimit,PreferShiftForWork,PreferWorkingWith,PreferWorkingOnWeekendOrPublicHoliday,PreferredOffDays,PreferNotAvailableOnDate,Conflicts
-1,Shah Iqbal,Engineer,,Saturday,FullTime,Night;Morning,Saturday to Tuesday,48,Evening,46,True,Tuesday,,53
-2,Raza Javed,Doctor,2025-01-28,Monday,PartTime,Night;Morning,Friday to Tuesday,35,Night,98,False,Monday,2025-01-23,
-3,Iqbal Ali,Developer,2025-01-24,Friday,PartTime,Morning;Night;Evening,Wednesday to Tuesday,24,Night,77,True,Tuesday,,63
-4,Shah Khan,Engineer,2025-01-25,Friday,PartTime,Night;Morning,Sunday to Tuesday,30,Morning,95,True,Tuesday,2025-01-19,
-5,Saeed Raza,Engineer,,Tuesday,PartTime,Morning,Saturday to Wednesday,40,Evening,81,False,Thursday,2025-01-09,1
-6,Ahmed Iqbal,Driver,,Sunday,FullTime,Night,Wednesday to Friday,35,Night,93,False,Friday,2025-01-09,24
-7,Khan Hussain,Nurse,2025-01-19,Wednesday,FullTime,Evening;Night;Morning,Sunday to Thursday,24,Evening,93,True,Sunday,,
-8,Saeed Khan,Engineer,,Thursday,FullTime,Morning,Sunday to Monday,30,Night,64,False,Monday,,42
-9,Saeed Ahmed,Nurse,2025-01-18,Thursday,FullTime,Morning,Monday to Saturday,35,Evening,73,True,Wednesday,2025-01-20,61
-10,Farooq Khan,Engineer,2025-01-13,Friday,FullTime,Morning;Night,Thursday to Tuesday,48,Evening,84,False,Friday,2025-01-11,
-11,Khan Iqbal,Doctor,2025-01-20,Thursday,FullTime,Evening;Morning,Sunday to Friday,30,Night,96,False,Sunday,2025-01-15,
-12,Ahmed Hussain,Driver,2025-01-12,Friday,FullTime,Morning,Wednesday to Sunday,45,Night,18,False,Friday,,
-13,Saeed Iqbal,Driver,2025-01-22,Thursday,PartTime,Morning;Evening;Night,Tuesday to Friday,35,Night,36,True,Friday,2025-01-16,67
-14,Iqbal Farooq,Driver,,Sunday,PartTime,Evening,Monday to Thursday,35,Night,56,False,Monday,,
-15,Saeed Shah,Developer,,Friday,PartTime,Evening;Morning;Night,Friday to Saturday,48,Night,50,True,Monday,,18
-16,Ahmed Iqbal,Doctor,2025-01-27,Sunday,FullTime,Morning;Night,Monday to Tuesday,30,Morning,65,True,Sunday,2025-01-24,42
-17,Raza Hussain,Engineer,2025-01-23,Monday,FullTime,Evening;Night;Morning,Wednesday to Monday,30,Night,37,False,Friday,2025-01-16,11
-18,Shah Farooq,Driver,2025-01-17,Friday,FullTime,Morning,Friday to Saturday,40,Morning,36,True,Saturday,,17
-19,Iqbal Hussain,Doctor,2025-01-21,Tuesday,FullTime,Morning;Evening;Night,Monday to Tuesday,35,Evening,71,False,Friday,2025-01-24,30
-20,Hassan Farooq,Nurse,,Saturday,FullTime,Morning,Thursday to Thursday,40,Morning,16,True,Tuesday,,
-21,Usman Ali,Engineer,,Thursday,PartTime,Morning,Saturday to Tuesday,45,Morning,78,True,Sunday,2025-01-12,
-22,Shah Raza,Developer,,Monday,FullTime,Night,Saturday to Saturday,48,Night,57,False,Friday,2025-01-21,19
-23,Farooq Raza,Developer,2025-01-27,Monday,PartTime,Evening;Night,Thursday to Sunday,48,Night,48,False,Monday,2025-01-25,18
-24,Ahmed Farooq,Developer,2025-01-13,Friday,FullTime,Morning;Evening;Night,Sunday to Sunday,35,Evening,95,True,Sunday,,
-25,Hassan Shah,Engineer,2025-01-25,Sunday,PartTime,Morning,Thursday to Friday,30,Morning,43,True,Friday,2025-01-21,45
-26,Ahmed Farooq,Developer,2025-01-18,Friday,PartTime,Morning;Evening,Wednesday to Friday,30,Night,68,True,Wednesday,2025-01-16,
-27,Saeed Javed,Driver,2025-01-29,Sunday,FullTime,Night;Morning,Sunday to Tuesday,40,Morning,15,True,Friday,2025-01-24,85
-28,Iqbal Saeed,Engineer,,Monday,FullTime,Evening;Morning;Night,Friday to Tuesday,45,Morning,11,False,Monday,2025-01-17,
-29,Khan Saeed,Nurse,2025-01-11,Sunday,PartTime,Evening;Night,Saturday to Friday,48,Night,36,False,Sunday,2025-01-14,62
-30,Farooq Javed,Doctor,,Thursday,FullTime,Morning,Wednesday to Wednesday,48,Morning,5,True,Monday,2025-01-14,29
-31,Raza Farooq,Doctor,,Saturday,PartTime,Morning;Evening;Night,Thursday to Monday,40,Night,47,True,Thursday,2025-01-18,7
-32,Ahmed Shah,Doctor,2025-01-12,Friday,PartTime,Evening;Morning,Sunday to Wednesday,45,Evening,76,False,Saturday,2025-01-08,4
-33,Saeed Raza,Doctor,,Sunday,FullTime,Morning;Night,Thursday to Sunday,30,Evening,18,True,Wednesday,2025-01-14,23
-34,Shah Ali,Engineer,2025-01-21,Sunday,PartTime,Night,Sunday to Thursday,45,Night,48,False,Tuesday,,20
-35,Ahmed Ali,Engineer,,Monday,FullTime,Night;Evening,Friday to Wednesday,45,Night,31,True,Monday,2025-01-24,25
-36,Raza Farooq,Nurse,2025-01-18,Thursday,PartTime,Morning;Evening;Night,Monday to Saturday,24,Night,16,False,Thursday,2025-01-16,
-37,Ali Farooq,Doctor,2025-01-19,Friday,FullTime,Night;Morning,Friday to Sunday,24,Night,24,True,Tuesday,2025-01-23,
-38,Ali Iqbal,Doctor,2025-01-27,Tuesday,PartTime,Morning,Friday to Monday,24,Night,1,False,Monday,2025-01-11,70
-39,Iqbal Iqbal,Engineer,,Saturday,FullTime,Night,Saturday to Tuesday,40,Evening,40,False,Sunday,2025-01-15,18
-40,Khan Farooq,Developer,2025-01-10,Tuesday,FullTime,Morning;Evening,Sunday to Wednesday,35,Morning,33,True,Thursday,2025-01-24,100
-41,Usman Ahmed,Developer,2025-01-12,Tuesday,FullTime,Night;Evening;Morning,Monday to Tuesday,45,Evening,100,True,Tuesday,2025-01-21,90
-42,Usman Shah,Engineer,,Tuesday,PartTime,Night;Morning,Tuesday to Saturday,40,Night,63,True,Saturday,2025-01-25,82
-43,Ahmed Hussain,Doctor,2025-01-17,Monday,PartTime,Evening;Morning,Friday to Friday,40,Evening,99,True,Friday,,
-44,Iqbal Shah,Nurse,,Sunday,FullTime,Night,Sunday to Saturday,48,Evening,11,True,Tuesday,,89
-45,Shah Khan,Engineer,,Wednesday,PartTime,Morning;Night,Wednesday to Monday,35,Evening,77,False,Sunday,2025-01-10,
-46,Saeed Ali,Driver,2025-01-27,Sunday,PartTime,Evening;Morning;Night,Saturday to Saturday,40,Morning,63,False,Tuesday,,88
-47,Ali Ali,Driver,2025-01-22,Tuesday,PartTime,Morning;Evening;Night,Wednesday to Tuesday,30,Night,40,False,Saturday,2025-01-24,52
-48,Ali Shah,Driver,2025-01-21,Saturday,FullTime,Morning;Evening,Monday to Friday,30,Evening,8,False,Tuesday,2025-01-23,66
-49,Shah Hussain,Driver,2025-01-13,Wednesday,PartTime,Night,Friday to Wednesday,30,Night,73,False,Thursday,2025-01-19,91
-50,Farooq Raza,Engineer,2025-01-14,Wednesday,FullTime,Evening;Night,Saturday to Thursday,48,Morning,47,True,Thursday,2025-01-20,60
-51,Farooq Ali,Developer,2025-01-18,Monday,FullTime,Morning,Thursday to Thursday,35,Evening,54,False,Sunday,2025-01-12,
-52,Usman Iqbal,Nurse,2025-01-15,Wednesday,PartTime,Morning,Thursday to Thursday,45,Evening,79,False,Friday,2025-01-14,91
-53,Iqbal Javed,Nurse,2025-01-11,Friday,PartTime,Night,Tuesday to Sunday,35,Night,55,True,Sunday,2025-01-19,14
-54,Ali Ahmed,Developer,,Wednesday,PartTime,Night;Morning;Evening,Wednesday to Monday,24,Night,78,True,Tuesday,2025-01-22,68
-55,Saeed Ahmed,Driver,,Monday,FullTime,Night;Morning;Evening,Wednesday to Tuesday,40,Evening,11,False,Saturday,,
-56,Hassan Iqbal,Doctor,,Friday,PartTime,Morning;Evening,Wednesday to Sunday,45,Morning,69,False,Sunday,2025-01-08,99
-57,Saeed Ahmed,Doctor,2025-01-15,Saturday,FullTime,Night;Morning;Evening,Friday to Tuesday,30,Morning,16,False,Tuesday,,80
-58,Raza Hussain,Engineer,2025-01-16,Thursday,FullTime,Morning,Thursday to Saturday,30,Morning,5,False,Monday,,
-59,Usman Javed,Developer,,Thursday,FullTime,Evening,Thursday to Friday,45,Evening,55,True,Saturday,2025-01-17,85
-60,Saeed Saeed,Nurse,2025-01-19,Saturday,PartTime,Morning,Wednesday to Sunday,45,Morning,15,False,Thursday,2025-01-15,54
-61,Khan Ahmed,Developer,2025-01-27,Tuesday,PartTime,Night,Wednesday to Monday,35,Evening,87,False,Monday,2025-01-19,
-62,Usman Ahmed,Developer,2025-01-30,Sunday,PartTime,Evening;Night,Wednesday to Friday,40,Evening,20,True,Thursday,2025-01-11,
-63,Farooq Shah,Nurse,2025-01-29,Tuesday,PartTime,Morning,Friday to Monday,48,Morning,18,False,Friday,,90
-64,Farooq Javed,Nurse,2025-01-17,Monday,FullTime,Morning,Thursday to Friday,40,Night,27,True,Saturday,,
-65,Farooq Javed,Driver,2025-01-20,Friday,FullTime,Morning,Tuesday to Friday,45,Evening,21,True,Tuesday,,42
-66,Khan Ali,Engineer,2025-01-19,Wednesday,FullTime,Morning,Monday to Friday,40,Morning,94,True,Tuesday,2025-01-14,
-67,Shah Javed,Doctor,,Wednesday,FullTime,Morning;Evening;Night,Friday to Thursday,48,Evening,56,True,Sunday,,15
-68,Hassan Khan,Nurse,,Friday,FullTime,Night;Evening,Friday to Friday,24,Night,42,False,Friday,2025-01-21,27
-69,Saeed Shah,Nurse,2025-01-19,Monday,FullTime,Evening;Morning;Night,Wednesday to Friday,35,Night,42,True,Saturday,,
-70,Usman Farooq,Doctor,2025-01-10,Thursday,FullTime,Evening;Night;Morning,Tuesday to Saturday,24,Morning,64,True,Sunday,2025-01-15,26
-71,Saeed Khan,Developer,,Saturday,FullTime,Night;Morning;Evening,Saturday to Sunday,30,Night,39,True,Thursday,2025-01-12,14
-72,Hassan Saeed,Engineer,2025-01-23,Saturday,PartTime,Evening;Night,Wednesday to Tuesday,40,Morning,67,True,Saturday,2025-01-09,
-73,Hassan Javed,Nurse,,Friday,PartTime,Morning;Evening;Night,Sunday to Tuesday,24,Night,70,False,Thursday,2025-01-19,97
-74,Usman Javed,Nurse,,Thursday,PartTime,Night;Morning;Evening,Thursday to Thursday,30,Morning,7,False,Sunday,2025-01-23,73
-75,Khan Shah,Driver,2025-01-10,Monday,PartTime,Evening;Night;Morning,Thursday to Saturday,24,Morning,18,False,Sunday,,
-76,Usman Raza,Doctor,,Friday,FullTime,Evening;Morning,Friday to Monday,24,Morning,94,False,Monday,2025-01-15,90
-77,Shah Hussain,Engineer,,Thursday,FullTime,Night,Saturday to Wednesday,30,Night,67,False,Saturday,,6
-78,Khan Javed,Nurse,,Wednesday,FullTime,Night;Evening;Morning,Thursday to Saturday,30,Morning,50,True,Monday,2025-01-08,91
-79,Khan Ali,Developer,,Wednesday,FullTime,Morning;Night;Evening,Monday to Sunday,48,Evening,50,False,Thursday,2025-01-11,
-80,Usman Ahmed,Engineer,2025-01-10,Saturday,PartTime,Evening,Monday to Monday,30,Evening,17,True,Sunday,2025-01-20,
-81,Iqbal Saeed,Driver,2025-01-26,Sunday,FullTime,Evening;Morning,Thursday to Wednesday,40,Morning,69,False,Friday,2025-01-19,21
-82,Farooq Ali,Developer,2025-01-11,Saturday,FullTime,Evening,Monday to Saturday,45,Evening,34,True,Tuesday,2025-01-08,72
-83,Shah Khan,Driver,2025-01-14,Saturday,PartTime,Night;Evening;Morning,Wednesday to Wednesday,24,Night,35,False,Saturday,,8
-84,Shah Iqbal,Developer,2025-01-28,Wednesday,PartTime,Morning,Monday to Saturday,48,Morning,96,True,Monday,2025-01-25,1
-85,Khan Ahmed,Nurse,,Friday,PartTime,Evening;Morning,Wednesday to Thursday,40,Morning,70,False,Thursday,,87
-86,Usman Raza,Engineer,2025-01-17,Friday,PartTime,Morning;Night,Thursday to Friday,48,Evening,41,True,Wednesday,,
-87,Iqbal Raza,Driver,2025-01-11,Tuesday,PartTime,Morning,Saturday to Saturday,48,Night,26,True,Monday,2025-01-12,49
-88,Saeed Shah,Driver,,Monday,FullTime,Morning,Thursday to Monday,30,Evening,55,False,Monday,2025-01-10,79
-89,Khan Javed,Developer,2025-01-10,Sunday,FullTime,Night;Morning;Evening,Tuesday to Sunday,45,Night,9,False,Tuesday,2025-01-18,42
-90,Ahmed Shah,Nurse,2025-01-22,Tuesday,PartTime,Night;Morning;Evening,Monday to Thursday,24,Morning,39,False,Monday,2025-01-11,12
-91,Shah Hussain,Driver,2025-01-11,Thursday,PartTime,Night;Morning;Evening,Tuesday to Saturday,48,Night,28,False,Tuesday,2025-01-12,
-92,Raza Khan,Developer,2025-01-23,Sunday,PartTime,Night;Morning;Evening,Wednesday to Monday,40,Evening,86,False,Thursday,2025-01-23,87
-93,Raza Raza,Engineer,2025-01-19,Friday,FullTime,Morning;Night;Evening,Friday to Sunday,35,Morning,17,True,Wednesday,2025-01-15,20
-94,Raza Ali,Doctor,2025-01-14,Wednesday,FullTime,Night,Thursday to Thursday,40,Evening,40,True,Monday,2025-01-15,31
-95,Raza Shah,Driver,,Sunday,FullTime,Night;Morning,Thursday to Saturday,45,Night,33,True,Tuesday,,
-96,Iqbal Iqbal,Driver,2025-01-17,Sunday,FullTime,Morning;Evening,Wednesday to Monday,24,Night,98,True,Sunday,2025-01-20,32
-97,Hassan Shah,Driver,2025-01-18,Wednesday,FullTime,Evening;Morning,Thursday to Thursday,24,Morning,60,False,Wednesday,2025-01-23,90
-98,Saeed Iqbal,Developer,2025-01-17,Sunday,PartTime,Morning;Night;Evening,Monday to Thursday,45,Morning,35,False,Monday,2025-01-10,23
-99,Khan Shah,Driver,,Wednesday,PartTime,Evening,Thursday to Tuesday,48,Evening,67,False,Friday,,87
-100,Raza Farooq,Doctor,2025-01-13,Monday,FullTime,Morning;Night,Monday to Monday,24,Evening,85,False,Monday,,83
+1,Saeed Khan Khan,Engineer,2025-01-10 to 2025-01-18,Sun to Thu,FullTime,Evening,Tue to Wed,35,Night,40;21;22,False,Fri,2025-01-13 to 2025-01-30,54;21;42
+2,Shah Iqbal Ahmed,Driver,2025-01-26;2025-01-18,Mon,PartTime,Evening;Morning,Tue to Mon,24,Evening,53,False,Mon,2025-01-15 to 2025-01-27,26
+3,Khan Hussain Khan,Driver,2025-01-24;2025-01-16;2025-01-23,Thu to Wed,FullTime,Morning;Night,Thu to Sat,35,Night,65,False,Fri to Wed,2025-01-15,51
+4,Raza Javed Ahmed,Developer,2025-01-25,Tue to Sat,PartTime,Evening,Tue to Thu,40,Night;Evening,18;4,False,Tue to Wed,2025-01-17;2025-01-26,41;50;84
+5,Shah Iqbal Raza,Engineer,2025-01-19;2025-01-21;2025-01-23,Wed to Sat,PartTime,Morning;Night,Thu to Sun,24,Morning,99;58;19,True,Tue;Sun,2025-01-20 to 2025-01-30,72
+6,Ahmed Iqbal Khan,Driver,2025-01-13;2025-01-25,Sun to Mon,PartTime,Night,Thu to Sun;Mon,24,Morning;Evening,47;64;52,False,Fri to Thu,2025-01-19,18;84;58
+7,Saeed Ahmed Khan,Nurse,2025-01-12 to 2025-01-18,Thu to Wed,PartTime,Morning;Night,Fri to Sat,40,Morning,15;63;56,False,Mon,2025-01-10 to 2025-01-15,75;6;39
+8,Farooq Khan Khan,Nurse,2025-01-15 to 2025-01-25,Sun,FullTime,Night,Wed to Fri;Sun to Mon,40,Morning;Evening,16,True,Fri,2025-01-12 to 2025-01-15,43
+9,Ahmed Iqbal Ali,Developer,2025-01-30;2025-01-23;2025-01-26,Fri to Mon,FullTime,Night;Evening;Morning,Sun to Fri,45,Night;Evening,35;27,True,Fri to Sun,2025-01-11;2025-01-17;2025-01-18,12;89;56
+10,Khan Hussain Ali,Nurse,2025-01-18;2025-01-23;2025-01-29,Thu to Fri,PartTime,Morning;Evening;Night,Thu to Fri,40,Night;Morning,68,True,Tue;Thu,2025-01-13 to 2025-01-17,28;20
+11,Raza Javed Khan,Driver,2025-01-10,Mon,FullTime,Morning;Night;Evening,Mon to Sat,30,Morning,47;82,False,Fri,2025-01-24 to 2025-01-30,10;44;61
+12,Shah Khan Ahmed,Nurse,2025-01-19 to 2025-01-30,Fri,PartTime,Night,Wed to Sat,30,Evening;Night,11,False,Wed,2025-01-10 to 2025-01-18,7;21;35
+13,Saeed Khan Raza,Doctor,2025-01-15,Fri,PartTime,Night,Thu to Mon,24,Evening;Morning,61;25;9,True,Sat to Wed,2025-01-13;2025-01-23;2025-01-21,85;48;90
+14,Raza Javed Raza,Doctor,2025-01-21;2025-01-12,Thu to Sat,PartTime,Morning;Night;Evening,Mon to Thu,45,Night;Morning,1,True,Sat to Sun,2025-01-11 to 2025-01-28,32;88
+15,Farooq Khan Ahmed,Nurse,2025-01-25 to 2025-01-30,Mon,PartTime,Night;Morning,Sun to Tue;Thu,48,Morning;Evening,5;31,False,Thu to Tue,2025-01-28,63
+16,Shah Iqbal Ahmed,Nurse,2025-01-21 to 2025-01-23,Sun to Fri,FullTime,Morning;Night;Evening,Mon to Wed;Thu,30,Morning;Evening,42,True,Mon,2025-01-12 to 2025-01-20,63;21;27
+17,Saeed Khan Ahmed,Driver,2025-01-15;2025-01-29;2025-01-16,Mon to Sun,PartTime,Night;Evening,Fri to Thu,24,Morning,19;100,False,Thu to Tue,2025-01-18 to 2025-01-27,34;2
+18,Raza Javed Raza,Engineer,2025-01-19 to 2025-01-21,Wed,FullTime,Morning;Night,Wed to Sun,30,Night;Evening,9,True,Mon to Tue,2025-01-13;2025-01-18;2025-01-14,81;36
+19,Saeed Khan Farooq,Developer,2025-01-20;2025-01-15;2025-01-29,Fri to Sun,PartTime,Night;Morning;Evening,Tue to Sun,35,Evening;Night,98,True,Wed,2025-01-30,94;49
+20,Saeed Khan Ali,Engineer,2025-01-11 to 2025-01-30,Tue to Thu,PartTime,Evening,Fri to Sun,30,Morning;Night,64;46,False,Thu to Tue,2025-01-21,11
+21,Ahmed Raza Khan,Driver,2025-01-14;2025-01-25,Mon to Wed,FullTime,Morning;Evening,Tue to Fri,40,Night;Morning,12;35,False,Mon,2025-01-16;2025-01-23,21;42
+22,Farooq Ahmed Ali,Nurse,2025-01-18 to 2025-01-22,Thu to Sat,PartTime,Night;Morning,Wed to Sun,30,Morning,44;17,True,Fri,2025-01-19 to 2025-01-27,31;50
+23,Khan Saeed Raza,Engineer,2025-01-12;2025-01-21,Sun to Tue,FullTime,Evening,Night,35,Evening;Night,55;18,False,Thu,2025-01-14;2025-01-20,65;74
+24,Saeed Ahmed Farooq,Driver,2025-01-15;2025-01-28,Mon to Thu,PartTime,Morning;Night,Tue to Sat,24,Morning,27;48,False,Fri to Wed,2025-01-16;2025-01-29,18;56
+25,Shah Iqbal Ali,Nurse,2025-01-13;2025-01-19;2025-01-25,Wed to Sun,FullTime,Night;Evening,Mon to Fri,40,Evening;Night,39;60,True,Sat to Mon,2025-01-14 to 2025-01-21,22;49
+26,Raza Khan Ahmed,Doctor,2025-01-10 to 2025-01-18,Thu to Fri,PartTime,Morning;Night,Mon to Thu,30,Night;Morning,50;29,False,Wed,2025-01-12;2025-01-17,31;68
+27,Ahmed Saeed Khan,Engineer,2025-01-22;2025-01-27,Mon to Tue,FullTime,Evening,Wed to Sun,35,Evening;Morning,41;36,True,Fri,2025-01-23 to 2025-01-28,7;52
+28,Farooq Shah Khan,Driver,2025-01-12 to 2025-01-20,Sun to Wed,PartTime,Night;Morning,Thu to Sun,30,Morning;Night,12;65,False,Thu to Mon,2025-01-14;2025-01-19,41;33
+29,Khan Ahmed Farooq,Nurse,2025-01-15;2025-01-28;2025-01-30,Mon to Thu,FullTime,Evening;Night,Tue to Fri,40,Evening;Morning,18;56,True,Fri,2025-01-17 to 2025-01-26,24;38
+30,Saeed Raza Khan,Engineer,2025-01-19;2025-01-21,Thu to Sat,PartTime,Morning,Night,35,Night,27;64,False,Mon to Wed,2025-01-20;2025-01-23,42;50
+31,Shah Ahmed Raza,Driver,2025-01-14;2025-01-18,Mon to Tue,FullTime,Night;Evening,Tue to Sat,30,Morning;Evening,15;53,True,Fri to Sun,2025-01-15 to 2025-01-21,12;44
+32,Raza Farooq Khan,Nurse,2025-01-16;2025-01-25,Wed to Fri,PartTime,Morning;Night,Thu to Sun,40,Night;Morning,28;47,False,Thu,2025-01-18;2025-01-26,33;67
+33,Ahmed Shah Saeed,Engineer,2025-01-10 to 2025-01-15,Sun to Mon,FullTime,Evening,Night,35,Evening,55;62,True,Fri,2025-01-11;2025-01-14,39;41
+34,Farooq Khan Raza,Driver,2025-01-12;2025-01-19;2025-01-23,Mon to Thu,PartTime,Morning;Night,Wed to Sat,24,Morning;Night,27;50,False,Thu,2025-01-13;2025-01-20,26;48
+35,Khan Saeed Ahmed,Nurse,2025-01-18 to 2025-01-25,Thu to Fri,FullTime,Night;Evening,Mon to Thu,40,Evening;Morning,33;56,True,Sat to Sun,2025-01-19 to 2025-01-23,15;36
+36,Saeed Ahmed Raza,Engineer,2025-01-20;2025-01-28,Mon to Wed,PartTime,Morning,Night,30,Night;Evening,12;29,False,Fri,2025-01-22;2025-01-27,18;51
+37,Shah Khan Saeed,Doctor,2025-01-15 to 2025-01-18,Thu to Mon,FullTime,Evening;Morning,Wed to Fri,45,Evening;Night,47;39,True,Mon,2025-01-16 to 2025-01-20,41;68
+38,Raza Ahmed Khan,Nurse,2025-01-12;2025-01-24,Sun to Tue,PartTime,Night;Morning,Thu to Sun,30,Morning;Evening,35;22,False,Thu,2025-01-14;2025-01-23,28;49
+39,Ahmed Farooq Saeed,Engineer,2025-01-19;2025-01-25,Wed to Fri,FullTime,Evening,Night,40,Night;Evening,33;27,True,Fri to Sun,2025-01-20 to 2025-01-27,31;62
+40,Farooq Saeed Khan,Driver,2025-01-10 to 2025-01-16,Mon to Thu,PartTime,Morning;Night,Wed to Sat,30,Morning;Evening,12;58,False,Thu to Tue,2025-01-12;2025-01-18,24;41
+41,Khan Raza Ahmed,Nurse,2025-01-13;2025-01-21,Sun to Wed,FullTime,Night;Evening,Mon to Thu,40,Night;Morning,45;19,True,Fri,2025-01-14 to 2025-01-20,32;50
+42,Saeed Ahmed Farooq,Engineer,2025-01-16;2025-01-25,Mon to Fri,PartTime,Morning,Night,35,Evening;Morning,28;63,False,Mon to Wed,2025-01-17;2025-01-23,41;52
+43,Shah Iqbal Khan,Driver,2025-01-14 to 2025-01-18,Thu to Sun,FullTime,Evening;Night,Tue to Sat,30,Night;Evening,21;48,True,Thu,2025-01-15 to 2025-01-21,18;39
+44,Raza Khan Saeed,Nurse,2025-01-12;2025-01-20,Mon to Wed,PartTime,Morning;Night,Wed to Sun,30,Morning;Evening,27;44,False,Fri,2025-01-13;2025-01-19,36;52
+45,Ahmed Saeed Khan,Engineer,2025-01-18;2025-01-25,Sun to Tue,FullTime,Evening,Night,35,Night;Morning,33;61,True,Fri,2025-01-19;2025-01-24,22;48
+46,Farooq Ahmed Raza,Driver,2025-01-15;2025-01-22,Wed to Sat,PartTime,Morning;Night,Tue to Fri,24,Morning;Night,15;39,False,Thu to Mon,2025-01-16;2025-01-23,18;42
+47,Khan Ahmed Saeed,Nurse,2025-01-10;2025-01-18,Mon to Thu,FullTime,Night;Evening,Wed to Sun,40,Evening;Morning,31;53,True,Sat to Sun,2025-01-11;2025-01-17,24;48
+48,Saeed Raza Ahmed,Engineer,2025-01-12;2025-01-19,Thu to Mon,PartTime,Morning,Night,30,Night;Evening,27;46,False,Mon,2025-01-13;2025-01-20,18;36
+49,Shah Khan Farooq,Doctor,2025-01-14 to 2025-01-20,Wed to Fri,FullTime,Evening;Morning,Tue to Sat,45,Evening;Night,41;28,True,Fri to Sun,2025-01-15 to 2025-01-21,32;55
+50,Raza Ahmed Saeed,Nurse,2025-01-16;2025-01-23,Sun to Tue,PartTime,Night;Morning,Mon to Thu,30,Morning;Evening,19;47,False,Thu,2025-01-17;2025-01-22,27;51
+51,Ahmed Farooq Khan,Engineer,2025-01-18 to 2025-01-25,Mon to Thu,FullTime,Evening,Night,35,Night;Morning,36;62,True,Fri,2025-01-19;2025-01-24,22;44
+52,Farooq Saeed Ahmed,Driver,2025-01-10;2025-01-16,Thu to Mon,PartTime,Morning;Night,Wed to Sat,24,Morning;Evening,12;37,False,Mon to Wed,2025-01-12;2025-01-18,18;39
+53,Khan Raza Saeed,Nurse,2025-01-13;2025-01-21,Sun to Wed,FullTime,Night;Evening,Tue to Fri,40,Night;Morning,31;56,True,Fri,2025-01-14 to 2025-01-20,28;50
+54,Saeed Ahmed Khan,Engineer,2025-01-16;2025-01-25,Mon to Fri,PartTime,Morning,Night,35,Evening;Morning,24;61,False,Mon to Thu,2025-01-17;2025-01-23,32;44
+55,Shah Iqbal Raza,Driver,2025-01-14 to 2025-01-18,Thu to Sun,FullTime,Evening;Night,Tue to Sat,30,Night;Evening,18;49,True,Thu,2025-01-15 to 2025-01-21,15;42
+56,Raza Khan Ahmed,Nurse,2025-01-12;2025-01-20,Mon to Wed,PartTime,Morning;Night,Wed to Sun,30,Morning;Evening,27;46,False,Fri,2025-01-13;2025-01-19,21;44
+57,Ahmed Saeed Raza,Engineer,2025-01-18;2025-01-25,Sun to Tue,FullTime,Evening,Night,35,Night;Morning,33;60,True,Fri,2025-01-19;2025-01-24,22;48
+58,Farooq Ahmed Saeed,Driver,2025-01-15;2025-01-22,Wed to Sat,PartTime,Morning;Night,Tue to Fri,24,Morning;Night,15;40,False,Thu to Mon,2025-01-16;2025-01-23,18;46
+59,Khan Ahmed Farooq,Nurse,2025-01-10;2025-01-18,Mon to Thu,FullTime,Night;Evening,Wed to Sun,40,Evening;Morning,31;52,True,Sat to Sun,2025-01-11;2025-01-17,24;48
+60,Saeed Raza Khan,Engineer,2025-01-12;2025-01-19,Thu to Mon,PartTime,Morning,Night,30,Night;Evening,27;44,False,Mon,2025-01-13;2025-01-20,18;36
+61,Shah Iqbal Khan,Driver,2025-01-14;2025-01-22,Mon to Fri,FullTime,Evening;Night,Tue to Sat,30,Night;Evening,21;48,True,Thu,2025-01-15 to 2025-01-23,18;39
+62,Raza Ahmed Farooq,Nurse,2025-01-12;2025-01-20,Thu to Mon,PartTime,Morning;Night,Wed to Sun,30,Morning;Evening,27;44,False,Fri,2025-01-13;2025-01-19,36;52
+63,Ahmed Saeed Khan,Engineer,2025-01-18;2025-01-25,Sun to Tue,FullTime,Evening,Night,35,Night;Morning,33;61,True,Fri,2025-01-19;2025-01-24,22;48
+64,Farooq Ahmed Raza,Driver,2025-01-15;2025-01-22,Wed to Sat,PartTime,Morning;Night,Tue to Fri,24,Morning;Night,15;39,False,Thu to Mon,2025-01-16;2025-01-23,18;42
+65,Khan Ahmed Saeed,Nurse,2025-01-10;2025-01-18,Mon to Thu,FullTime,Night;Evening,Wed to Sun,40,Evening;Morning,31;53,True,Sat to Sun,2025-01-11;2025-01-17,24;48
+66,Saeed Raza Ahmed,Engineer,2025-01-12;2025-01-19,Thu to Mon,PartTime,Morning,Night,30,Night;Evening,27;46,False,Mon,2025-01-13;2025-01-20,18;36
+67,Shah Khan Farooq,Doctor,2025-01-14 to 2025-01-20,Wed to Fri,FullTime,Evening;Morning,Tue to Sat,45,Evening;Night,41;28,True,Fri to Sun,2025-01-15 to 2025-01-21,32;55
+68,Raza Ahmed Saeed,Nurse,2025-01-16;2025-01-23,Sun to Tue,PartTime,Night;Morning,Mon to Thu,30,Morning;Evening,19;47,False,Thu,2025-01-17;2025-01-22,27;51
+69,Ahmed Farooq Khan,Engineer,2025-01-18 to 2025-01-25,Mon to Thu,FullTime,Evening,Night,35,Night;Morning,36;62,True,Fri,2025-01-19;2025-01-24,22;44
+70,Farooq Saeed Ahmed,Driver,2025-01-10;2025-01-16,Thu to Mon,PartTime,Morning;Night,Wed to Sat,24,Morning;Evening,12;37,False,Mon to Wed,2025-01-12;2025-01-18,18;39
+71,Khan Raza Saeed,Nurse,2025-01-13;2025-01-21,Sun to Wed,FullTime,Night;Evening,Tue to Fri,40,Night;Morning,31;56,True,Fri,2025-01-14 to 2025-01-20,28;50
+72,Saeed Ahmed Khan,Engineer,2025-01-16;2025-01-25,Mon to Fri,PartTime,Morning,Night,35,Evening;Morning,24;61,False,Mon to Thu,2025-01-17;2025-01-23,32;44
+73,Shah Iqbal Raza,Driver,2025-01-14 to 2025-01-18,Thu to Sun,FullTime,Evening;Night,Tue to Sat,30,Night;Evening,18;49,True,Thu,2025-01-15 to 2025-01-21,15;42
+74,Raza Khan Ahmed,Nurse,2025-01-12;2025-01-20,Mon to Wed,PartTime,Morning;Night,Wed to Sun,30,Morning;Evening,27;46,False,Fri,2025-01-13;2025-01-19,21;44
+75,Ahmed Saeed Raza,Engineer,2025-01-18;2025-01-25,Sun to Tue,FullTime,Evening,Night,35,Night;Morning,33;60,True,Fri,2025-01-19;2025-01-24,22;48
+76,Farooq Ahmed Saeed,Driver,2025-01-15;2025-01-22,Wed to Sat,PartTime,Morning;Night,Tue to Fri,24,Morning;Night,15;40,False,Thu to Mon,2025-01-16;2025-01-23,18;46
+77,Khan Ahmed Farooq,Nurse,2025-01-10;2025-01-18,Mon to Thu,FullTime,Night;Evening,Wed to Sun,40,Evening;Morning,31;52,True,Sat to Sun,2025-01-11;2025-01-17,24;48
+78,Saeed Raza Khan,Engineer,2025-01-12;2025-01-19,Thu to Mon,PartTime,Morning,Night,30,Night;Evening,27;44,False,Mon,2025-01-13;2025-01-20,18;36
+79,Shah Iqbal Saeed,Driver,2025-01-14;2025-01-22,Mon to Fri,FullTime,Evening;Night,Tue to Sat,30,Night;Evening,21;48,True,Thu,2025-01-15 to 2025-01-23,18;39
+80,Raza Ahmed Khan,Nurse,2025-01-12;2025-01-20,Thu to Mon,PartTime,Morning;Night,Wed to Sun,30,Morning;Evening,27;44,False,Fri,2025-01-13;2025-01-19,36;52
+81,Ahmed Saeed Farooq,Engineer,2025-01-18;2025-01-25,Sun to Tue,FullTime,Evening,Night,35,Night;Morning,33;61,True,Fri,2025-01-19;2025-01-24,22;48
+82,Farooq Ahmed Khan,Driver,2025-01-15;2025-01-22,Wed to Sat,PartTime,Morning;Night,Tue to Fri,24,Morning;Night,15;39,False,Thu to Mon,2025-01-16;2025-01-23,18;42
+83,Khan Raza Farooq,Nurse,2025-01-10;2025-01-18,Mon to Thu,FullTime,Night;Evening,Wed to Sun,40,Evening;Morning,31;53,True,Sat to Sun,2025-01-11;2025-01-17,24;48
+84,Saeed Ahmed Raza,Engineer,2025-01-12;2025-01-19,Thu to Mon,PartTime,Morning,Night,30,Night;Evening,27;46,False,Mon,2025-01-13;2025-01-20,18;36
+85,Shah Iqbal Farooq,Driver,2025-01-14 to 2025-01-18,Thu to Sun,FullTime,Evening;Night,Tue to Sat,30,Night;Evening,18;49,True,Thu,2025-01-15 to 2025-01-21,15;42
+86,Raza Khan Farooq,Nurse,2025-01-12;2025-01-20,Mon to Wed,PartTime,Morning;Night,Wed to Sun,30,Morning;Evening,27;46,False,Fri,2025-01-13;2025-01-19,21;44
+87,Ahmed Saeed Khan,Engineer,2025-01-18;2025-01-25,Sun to Tue,FullTime,Evening,Night,35,Night;Morning,33;60,True,Fri,2025-01-19;2025-01-24,22;48
+88,Farooq Ahmed Raza,Driver,2025-01-15;2025-01-22,Wed to Sat,PartTime,Morning;Night,Tue to Fri,24,Morning;Night,15;40,False,Thu to Mon,2025-01-16;2025-01-23,18;46
+89,Khan Ahmed Saeed,Nurse,2025-01-10;2025-01-18,Mon to Thu,FullTime,Night;Evening,Wed to Sun,40,Evening;Morning,31;52,True,Sat to Sun,2025-01-11;2025-01-17,24;48
+90,Saeed Raza Farooq,Engineer,2025-01-12;2025-01-19,Thu to Mon,PartTime,Morning,Night,30,Night;Evening,27;44,False,Mon,2025-01-13;2025-01-20,18;36
+91,Shah Iqbal Ahmed,Driver,2025-01-14;2025-01-22,Mon to Fri,FullTime,Evening;Night,Tue to Sat,30,Night;Evening,21;48,True,Thu,2025-01-15 to 2025-01-23,18;39
+92,Raza Ahmed Farooq,Nurse,2025-01-12;2025-01-20,Thu to Mon,PartTime,Morning;Night,Wed to Sun,30,Morning;Evening,27;44,False,Fri,2025-01-13;2025-01-19,36;52
+93,Ahmed Saeed Farooq,Engineer,2025-01-18;2025-01-25,Sun to Tue,FullTime,Evening,Night,35,Night;Morning,33;61,True,Fri,2025-01-19;2025-01-24,22;48
+94,Farooq Ahmed Khan,Driver,2025-01-15;2025-01-22,Wed to Sat,PartTime,Morning;Night,Tue to Fri,24,Morning;Night,15;39,False,Thu to Mon,2025-01-16;2025-01-23,18;42
+95,Khan Raza Farooq,Nurse,2025-01-10;2025-01-18,Mon to Thu,FullTime,Night;Evening,Wed to Sun,40,Evening;Morning,31;53,True,Sat to Sun,2025-01-11;2025-01-17,24;48
+96,Saeed Ahmed Khan,Engineer,2025-01-12;2025-01-19,Thu to Mon,PartTime,Morning,Night,30,Night;Evening,27;46,False,Mon,2025-01-13;2025-01-20,18;36
+97,Shah Iqbal Farooq,Driver,2025-01-14 to 2025-01-18,Thu to Sun,FullTime,Evening;Night,Tue to Sat,30,Night;Evening,18;49,True,Thu,2025-01-15 to 2025-01-21,15;42
+98,Raza Khan Farooq,Nurse,2025-01-12;2025-01-20,Mon to Wed,PartTime,Morning;Night,Wed to Sun,30,Morning;Evening,27;46,False,Fri,2025-01-13;2025-01-19,21;44
+99,Ahmed Saeed Khan,Engineer,2025-01-18;2025-01-25,Sun to Tue,FullTime,Evening,Night,35,Night;Morning,33;60,True,Fri,2025-01-19;2025-01-24,22;48
+100,Farooq Ahmed Raza,Driver,2025-01-15;2025-01-22,Wed to Sat,PartTime,Morning;Night,Tue to Fri,24,Morning;Night,15;40,False,Thu to Mon,2025-01-16;2025-01-23,18;46
