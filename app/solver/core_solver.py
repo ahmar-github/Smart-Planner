@@ -263,8 +263,7 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
         conf = u.get("Conflicts", []) or u.get("Conflict", [])
         u["_Conflicts"] = parse_id_list(conf)
 
-        # PreferredOffDays might already be set above; ensure it's list
-        # Ensure Contract exists as dict so previous logic can access WeeklyHoursLimit etc.
+        # Ensure Contract exists as dict so older code that inspects Contract still works
         if "Contract" not in u or not isinstance(u["Contract"], dict):
             u["Contract"] = u.get("Contract", {}) or {}
 
@@ -296,12 +295,8 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
             parsed_allowed = u.get("_AllowedShifts")
             if parsed_allowed:
                 allowed_shifts = parsed_allowed
-            # if still None, interpret empty as allow none (skip)
-            if not allowed_shifts:
-                # treat missing AllowedShifts as no restrictions? 
-                # To keep previous behavior, if Contract has AllowedShifts list use it,
-                # otherwise if allowed_shifts is None treat as allowed any shift.
-                # Here we'll treat None/empty as allow any shift. (matches many setups)
+            # if still None, interpret empty as allow any shift.
+            if allowed_shifts is not None and not allowed_shifts:
                 allowed_shifts = None
 
             if allowed_shifts is not None and r["Shift"] not in allowed_shifts:
@@ -310,7 +305,6 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
             # Weekend & holiday preferences
             if r.get("IsWeekend", False) and not u.get("Wishes", {}).get("PreferWorkingOnWeekendOrPublicHoliday", False):
                 # if user explicitly doesn't prefer weekends, skip
-                # (keeps original logic)
                 continue
             if r.get("IsHoliday", False) and not u.get("Wishes", {}).get("PreferWorkingOnWeekendOrPublicHoliday", False):
                 continue
@@ -360,7 +354,8 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
                 week_key = parse_date(r["RoutineDate"]).isocalendar()[:2]
                 week_map[week_key].append(x[(uid, rid)])
 
-        limit = u.get("Contract", {}).get("WeeklyHoursLimit", company_rules.get("MaxWeeklyHours", 40))
+        # derive limit from WeeklyHoursLimit (top-level), then Contract, then company default
+        limit = u.get("WeeklyHoursLimit", u.get("Contract", {}).get("WeeklyHoursLimit", company_rules.get("MaxWeeklyHours", 40)))
         for vars_list in week_map.values():
             model.Add(sum(vars_list) * HOURS_PER_SHIFT <= limit)
 
@@ -398,6 +393,9 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
             wishes = u.get("Wishes", {})
             contract = u.get("Contract", {})
             score = 0
+
+            # derive weekly_hours for scoring (top-level then contract then company)
+            weekly_hours = u.get("WeeklyHoursLimit", contract.get("WeeklyHoursLimit", company_rules.get("MaxWeeklyHours", 40)))
 
             # Soft scoring rules
             if r_date in u.get("_PlannedHolidays", []):
@@ -451,10 +449,9 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
             if (r_is_weekend or r_is_holiday) and wishes.get("PreferWorkingOnWeekendOrPublicHoliday", False):
                 score += WEIGHTS["weekend_holiday_bonus"]
 
-            if contract.get("ContractType", "").lower() == "fulltime":
-                score += WEIGHTS["fulltime_boost"]
-
-            score += contract.get("WeeklyHoursLimit", company_rules.get("MaxWeeklyHours", 40)) * WEIGHTS["low_hours_boost_unit"]
+            # NOTE: removed ContractType dependent boost. Use weekly_hours instead for scoring.
+            # Add a boost proportional to weekly_hours if desired (keeps previous low_hours_boost_unit logic)
+            score += weekly_hours * WEIGHTS["low_hours_boost_unit"]
 
             pair_scores[(uid, rid)] = score
             objective_terms.append(score * x[(uid, rid)])
