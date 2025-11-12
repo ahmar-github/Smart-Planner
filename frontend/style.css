@@ -98,8 +98,8 @@ h2 {
 }
 
 table.dataTable thead th {
-  background-color: #2563eb !important;
-  color: white !important;
+  background-color: #2563eb ;
+  color: white ;
   text-align: center;
   font-weight: 600;
 }
@@ -114,71 +114,61 @@ table.dataTable tbody tr:hover {
 }
 
 /* === DataTables Search Box === */
-.dataTables_wrapper .dataTables_filter input.custom-search {
-  width: 250px !important;
-  padding: 10px 15px !important;
-  border-radius: 8px !important;
-  border: 1px solid #135bb3 !important;
-  background-color: #fff !important;
-  font-size: 14px !important;
-  color: #1e293b !important;
-  box-shadow: 0 1px 2px rgba(14, 124, 220, 0.05) !important;
-  transition: all 0.25s ease !important;
+.dt-search {
+  width: 250px ;
+  padding: 10px 15px ;
+  border-radius: 8px ;
+  border: 1px solid #135bb3 ;
+  background-color: #fff ;
+  font-size: 14px ;
+  color: #1e293b ;
+  box-shadow: 0 1px 2px rgba(14, 124, 220, 0.05) ;
+  transition: all 0.25s ease ;
 }
-
-.dataTables_wrapper .dataTables_filter input.custom-search:focus {
-  border-color: #2563eb !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
-  outline: none !important;
+.dt-search label{
+    font-size: large;
+    color: blue;
+}
+.dt-search input {
+  border-color: #2563eb ;
+  box-shadow: 0 0 0 3px rgba(11, 110, 140, 0.15) ;
+  outline: none ;
 }
 
 /* === DataTables Length Menu === */
-.dataTables_wrapper .dataTables_length select {
-  padding: 8px 12px !important;
-  border-radius: 8px !important;
-  border: 1px solid #cbd5e1 !important;
-  background: #fff !important;
-  color: #1e40af !important;
-  font-weight: 600 !important;
-  cursor: pointer !important;
-  transition: all 0.25s ease !important;
+.dt-length  {
+  padding: 8px 12px ;
+  border-radius: 8px ;
+  border: 1px solid #cbd5e1 ;
+  background: #fff ;
+  color: #1e40af ;
+  font-weight: 600 ;
+  cursor: pointer ;
+  transition: all 0.25s ease ;
+}
+.dt-length label {
+  color: blue;
+}
+.dt-length select:hover {
+  background-color: #e0efff ;
 }
 
-.dataTables_wrapper .dataTables_length select:hover {
-  background-color: #e0efff !important;
+ .dt-length select :focus {
+  border-color: #2563eb ;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) ;
+  outline: none ;
 }
 
-.dataTables_wrapper .dataTables_length select:focus {
-  border-color: #2563eb !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
-  outline: none !important;
+ .top-wrapper {
+  display: flex ;
+  justify-content: space-between ;
+  align-items: center ;
+  flex-wrap: wrap ;
+  gap: 10px ;
+  margin-bottom: 20px;
 }
-
-/* === Optional: make Search and Length inline nicely === */
-.dataTables_wrapper .top-wrapper {
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  flex-wrap: wrap !important;
-  gap: 10px !important;
-}
-
-/* Pagination */
-.dataTables_paginate .paginate_button {
-  padding: 6px 12px;
-  margin: 2px;
-  border-radius: 6px;
-  color: #1e40af !important;
-  cursor: pointer;
-}
-
-.dataTables_paginate .paginate_button.current {
-  background: linear-gradient(90deg, #2563eb, #1e40af);
-  color: #fff !important;
-}
-
-.dataTables_paginate .paginate_button:hover:not(.current) {
-  background-color: #e0efff;
+.bottom-wrapper {
+  margin-top: 10px;
 }
 
 /* Scrollable child row table */

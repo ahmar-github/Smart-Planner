@@ -218,11 +218,12 @@ function initializeApp() {
         ? [{ targets: 1, orderDataType: "shift-order" }]
         : [],
       dom: '<"top-wrapper"l f>rt<"bottom-wrapper"p>',
-      initComplete: function () {
-        $(`${selector}_filter input`)
-          .attr("placeholder", "Search...")
-          .addClass("custom-search");
-      }
+      // initComplete: function () {
+      //   $(`${selector}_filter input`)
+      //     .attr("placeholder", "Search...")
+      //     .addClass("custom-search");
+      // }
+      
     });
   }
 
