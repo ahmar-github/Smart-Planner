@@ -1,0 +1,11 @@
+UserID,Name,Role,PlannedHolidays,NotAvailableOnDay,AllowedShifts,WorkingDays,WeeklyHoursLimit,PreferShiftForWork,PreferWorkingWith,PreferWorkingOnWeekendOrPublicHoliday,PreferredOffDays,PreferNotAvailableOnDate,Conflicts
+1,Saeed,Engineer,2025-01-15 to 2025-01-16,Sun,Evening,Tue to Sat,40,Night,2;3,FALSE,Fri,1/20/2025,4
+2,Iqbal,Driver,1/19/2025,Mon,Morning;Evening,Mon to Fri,40,Evening,1;4,FALSE,Thu,1/23/2025,3
+3,Hussain,Driver,1/22/2025,Tue,Morning;Night,Wed to Sun,40,Night,1;5,FALSE,Fri,1/26/2025,2
+4,Raza,Developer,1/20/2025,Tue,Evening,Mon to Fri,40,Evening,5;6,FALSE,Wed,1/28/2025,3
+5,Shah,Engineer,1/25/2025,Wed,Morning;Night,Mon to Sat,40,Morning,2;6,TRUE,Tue,1/29/2025,1
+6,Ahmed,Driver,1/12/2025,Thu,Morning;Evening,Mon to Fri,40,Morning,3;4,FALSE,Thu,1/20/2025,2
+7,Saad,Nurse,1/10/2025,Fri,Morning;Night,Mon to Sat,40,Morning,8;9,FALSE,Mon,1/15/2025,1
+8,Farooq,Nurse,1/18/2025,Sun,Night,Mon to Sat,40,Morning;Evening,7;10,TRUE,Fri,1/22/2025,2
+9,Ali,Developer,1/23/2025,Fri,Morning;Evening,Mon to Sat,40,Night;Evening,4;5,TRUE,Wed,1/28/2025,6
+10,Afaq,Nurse,1/17/2025,Thu,Morning;Evening;Night,Mon to Sat,40,Night;Morning,8;7,TRUE,Tue,1/21/2025,3
