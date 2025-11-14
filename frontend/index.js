@@ -1,9 +1,8 @@
-
 // Fetch config.json and dynamically load libraries
 fetch('/static/config.json')
   .then(response => response.json())
   .then(config => {
-    // === Load CSS ===
+    // Load CSS
     config.css.forEach(href => {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
@@ -11,7 +10,7 @@ fetch('/static/config.json')
       document.head.appendChild(link);
     });
 
-    // === Load JS (wait for all to finish) ===
+    // Load JS
     const scriptPromises = config.js.map(src => {
       return new Promise(resolve => {
         const script = document.createElement('script');
@@ -24,214 +23,231 @@ fetch('/static/config.json')
 
     Promise.all(scriptPromises).then(() => {
       console.log('✅ All external scripts loaded.');
-      initializeApp();  // <-- only now run jQuery logic
+      initializeApp();
     });
   })
   .catch(err => console.error('❌ Error loading config.json:', err));
 
-
-// === Main  logic ===
 function initializeApp() {
   console.log('🚀 Smart Planner initialized.');
 
-  // Now jQuery is available safely
   $(document).ready(function () {
-  const apiUrl = "http://127.0.0.1:8000/GenerateShiftPlansfromcsv";
-  const shiftOrder = { "Morning": 1, "Evening": 2, "Night": 3 };
-  // Hide results initially, show placeholder
-  $("#resultsSection").hide();
-  $("#placeholderMessage").show();
+    const apiUrl = "http://127.0.0.1:8000/GenerateShiftPlansfromcsv";
+    const shiftOrder = { "Morning": 1, "Evening": 2, "Night": 3 };
+    const HOURS_PER_SHIFT = 8;
 
-  // === Custom sorting for shift column ===
-  $.fn.dataTable.ext.order["shift-order"] = function (settings, col) {
-    return this.api()
-      .column(col, { order: "index" })
-      .nodes()
-      .map(td => shiftOrder[$(td).text()] || 99);
-  };
+    $("#resultsSection").hide();
+    $("#placeholderMessage").show();
 
-  // === Show file tick mark when uploaded ===
-  $(".custom-file input[type='file']").on("change", function () {
-    const fileName = this.files[0]?.name || "No file chosen";
-    $(this).siblings(".custom-file-text").html(`
-      <i class="fa fa-check-circle" style="color:white"></i> ${fileName}
-    `);
-  });
+    // Custom sorting for shift column
+    $.fn.dataTable.ext.order["shift-order"] = function (settings, col) {
+      return this.api()
+        .column(col, { order: "index" })
+        .nodes()
+        .map(td => shiftOrder[$(td).text()] || 99);
+    };
 
-  // === Handle form submission ===
-  $("#uploadForm").on("submit", async function (e) {
-    e.preventDefault();
+    // File input tick
+    $(".custom-file input[type='file']").on("change", function () {
+      const fileName = this.files[0]?.name || "No file chosen";
+      $(this).siblings(".custom-file-text").html(`
+        <i class="fa fa-check-circle" style="color:white"></i> ${fileName}
+      `);
+    });
 
-    const rulesFile = $("#rulesFile")[0].files[0];
-    const routinesFile = $("#routinesFile")[0].files[0];
-    const usersFile = $("#usersFile")[0].files[0];
+    // Form submission
+    $("#uploadForm").on("submit", async function (e) {
+      e.preventDefault();
 
-    if (!rulesFile || !routinesFile || !usersFile) {
-      alert("Please upload all three CSV files first!");
-      return;
-    }
+      const rulesFile = $("#rulesFile")[0].files[0];
+      const routinesFile = $("#routinesFile")[0].files[0];
+      const usersFile = $("#usersFile")[0].files[0];
 
-    const formData = new FormData();
-    formData.append("company_rules", rulesFile);
-    formData.append("routines", routinesFile);
-    formData.append("users", usersFile);
+      if (!rulesFile || !routinesFile || !usersFile) {
+        alert("Please upload all three CSV files first!");
+        return;
+      }
 
-    $("#parseBtn").prop("disabled", true).text("Processing...");
+      const formData = new FormData();
+      formData.append("company_rules", rulesFile);
+      formData.append("routines", routinesFile);
+      formData.append("users", usersFile);
 
-    try {
-      const res = await fetch(apiUrl, { method: "POST", body: formData });
-      if (!res.ok) throw new Error(await res.text());
-      const data = await res.json();
+      $("#parseBtn").prop("disabled", true).text("Processing...");
 
-      if (!data.Assignments) throw new Error("Invalid response from API.");
+      try {
+        const res = await fetch(apiUrl, { method: "POST", body: formData });
+        if (!res.ok) throw new Error(await res.text());
+        const data = await res.json();
 
-      // === Main Table (Assignments) ===
-      const tableData = data.Assignments.map(a => [
-        a.Date,
-        a.Shift,
-        a.Role,
-        a.AssignedUser ? a.AssignedUser.Name : "Unassigned",
-        a.AssignedUser ? a.AssignedUser.Hours : "-"
-      ]);
+        if (!data.Assignments) throw new Error("Invalid response from API.");
 
-      initDataTable("#dataTable", tableData, [
-        "Date",
-        "Shift",
-        "Role",
-        "Assigned User",
-        "Hours Worked"
-      ], { shiftOrder: true });
+        // Main Assignments Table
+        const tableData = data.Assignments.map(a => [
+          a.Date,
+          a.Shift,
+          a.Role,
+          a.AssignedUser ? a.AssignedUser.Name : "Unassigned",
+          a.AssignedUser ? a.AssignedUser.Hours : "-"
+        ]);
 
-      // === User Summary Table ===
-      const userMap = {};
-      data.Assignments.forEach(a => {
-        if (!a.AssignedUser) return;
-        const name = a.AssignedUser.Name;
-        if (!userMap[name]) {
-          userMap[name] = { totalHours: 0, totalShifts: 0, assignments: [] };
-        }
-        userMap[name].totalHours += a.AssignedUser.Hours || 0;
-        userMap[name].totalShifts++;
-        userMap[name].assignments.push(a);
-      });
+        initDataTable("#dataTable", tableData, [
+          "Date", "Shift", "Role", "Assigned User", "Hours Worked"
+        ], { shiftOrder: true });
 
-      const summaryData = Object.entries(userMap).map(([name, info]) => [
-        name,
-        info.totalShifts,
-        info.totalHours,
-        `<button class="viewDetailsBtn" data-user='${JSON.stringify(info.assignments)}'>View Details</button>`
-      ]);
+        // User Summary Table with weekly limit enforcement
+        const userMap = {};
 
-      initDataTable("#userSummaryTable", summaryData, [
-        "User",
-        "Total Shifts",
-        "Total Hours",
-        "Details"
-      ]);
-      $("#assignmentsHeading").show();
-      $("#userSummaryHeading").show();      
+        data.Assignments.forEach(a => {
+          if (!a.AssignedUser) return;
+          const name = a.AssignedUser.Name;
+          const hours = a.AssignedUser.Hours || HOURS_PER_SHIFT;
+          const weeklyLimit = a.AssignedUser.WeeklyHoursLimit || Infinity;
 
-      $("#parseBtn").prop("disabled", false).text("Generate Schedule");
-    } catch (err) {
-      console.error(err);
-      alert("Error processing files: " + err.message);
-      $("#parseBtn").prop("disabled", false).text("Generate Schedule");
-    }
-  });
+          if (!userMap[name]) {
+            userMap[name] = {
+              totalHours: 0,
+              totalShifts: 0,
+              assignments: [],
+              weeklyHours: {},
+              weeklyLimit: weeklyLimit
+            };
+          }
 
-  // === Inline Details Expand Button ===
-  $(document).on("click", ".viewDetailsBtn", function () {
-    const tr = $(this).closest("tr");
-    const table = $("#userSummaryTable").DataTable();
-    const row = table.row(tr);
+          // Week key based on ISO week
+          const dt = new Date(a.Date);
+          const weekKey = dt.getFullYear() + '-' + getWeekNumber(dt);
 
-    if (row.child.isShown()) {
-      row.child.hide();
-      tr.removeClass("shown");
-    } else {
-      const assignments = JSON.parse($(this).attr("data-user"));
+          userMap[name].weeklyHours[weekKey] = userMap[name].weeklyHours[weekKey] || 0;
 
-      // Define hours per shift
-      const shiftHoursMap = {
-        Morning: 8,
-        Evening: 8,
-        Night: 8
-      };
+          // Only add if it does not exceed weekly limit
+          if (userMap[name].weeklyHours[weekKey] + hours <= weeklyLimit) {
+            userMap[name].weeklyHours[weekKey] += hours;
+            userMap[name].totalHours += hours;
+            userMap[name].totalShifts++;
+            userMap[name].assignments.push(a);
+          }
+        });
 
-      let totalHours = 0;
+        const summaryData = Object.entries(userMap).map(([name, info]) => [
+          name,
+          info.totalShifts,
+          info.totalHours,
+          `<button class="viewDetailsBtn" data-user='${JSON.stringify(info.assignments)}'>View Details</button>`
+        ]);
 
-      const detailsHtml = `
-        <div class="child-row-container">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Day</th>
-                <th>Shift</th>
-                <th>Hours Worked</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${assignments.map(a => {
-                const day = new Date(a.Date).toLocaleDateString("en-US", { weekday: "long" });
-                const hours = shiftHoursMap[a.Shift] || 0;
-                totalHours += hours;
-                return `
-                  <tr>
+        initDataTable("#userSummaryTable", summaryData, [
+          "User", "Total Shifts", "Total Hours", "Details"
+        ]);
+
+        $("#assignmentsHeading").show();
+        $("#userSummaryHeading").show();
+        $("#parseBtn").prop("disabled", false).text("Generate Schedule");
+
+      } catch (err) {
+        console.error(err);
+        alert("Error processing files: " + err.message);
+        $("#parseBtn").prop("disabled", false).text("Generate Schedule");
+      }
+    });
+
+    // Details Modal
+    $(document).on("click", ".viewDetailsBtn", function () {
+      const tr = $(this).closest("tr");
+      const table = $("#userSummaryTable").DataTable();
+      const row = table.row(tr);
+
+      if (row.child.isShown()) {
+        row.child.hide();
+        tr.removeClass("shown");
+      } else {
+        const assignments = JSON.parse($(this).attr("data-user"));
+        const shiftHoursMap = { Morning: 8, Evening: 8, Night: 8 };
+        const weeklyLimit = assignments[0]?.AssignedUser?.WeeklyHoursLimit || Infinity;
+        const weeklyHours = {};
+        let totalHours = 0;
+
+        const detailsHtml = `
+          <div class="child-row-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Day</th>
+                  <th>Shift</th>
+                  <th>Hours Worked</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${assignments.map(a => {
+                  const dt = new Date(a.Date);
+                  const weekKey = dt.getFullYear() + '-' + getWeekNumber(dt);
+                  weeklyHours[weekKey] = weeklyHours[weekKey] || 0;
+                  let hours = shiftHoursMap[a.Shift] || 0;
+
+                  if (weeklyHours[weekKey] + hours > weeklyLimit) {
+                    hours = 0;
+                  } else {
+                    weeklyHours[weekKey] += hours;
+                    totalHours += hours;
+                  }
+
+                  const day = dt.toLocaleDateString("en-US", { weekday: "long" });
+                  return `<tr>
                     <td>${a.Date}</td>
                     <td>${day}</td>
                     <td>${a.Shift}</td>
                     <td>${hours}</td>
                   </tr>`;
-              }).join("")}
-              <tr style="font-weight:bold">
-                <td colspan="3">Total Hours</td>
-                <td>${totalHours}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      `;
-
-      row.child(detailsHtml).show();
-      tr.addClass("shown");
-    }
-  });
-
-  // === Utility: Initialize DataTable ===
-  function initDataTable(selector, data, columns, opts = {}) {
-    if ($.fn.dataTable.isDataTable(selector)) {
-      $(selector).DataTable().destroy();
-      $(selector).empty();
-    }
-
-    $(selector).DataTable({
-      data: data,
-      columns: columns.map(title => ({ title })),
-      responsive: true,
-      scrollY: "400px",
-      scrollCollapse: true,
-      paging: true,
-      info: false,
-      order: opts.shiftOrder ? [[0, "asc"], [1, "asc"]] : [],
-      columnDefs: opts.shiftOrder
-        ? [{ targets: 1, orderDataType: "shift-order" }]
-        : [],
-      dom: '<"top-wrapper"l f>rt<"bottom-wrapper"p>',
-      // initComplete: function () {
-      //   $(`${selector}_filter input`)
-      //     .attr("placeholder", "Search...")
-      //     .addClass("custom-search");
-      // }
-      
+                }).join('')}
+                <tr style="font-weight:bold">
+                  <td colspan="3">Total Hours</td>
+                  <td>${totalHours}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+        row.child(detailsHtml).show();
+        tr.addClass("shown");
+      }
     });
-  }
 
-  // === Modal Close ===
-  $(".close-modal").on("click", () => $("#detailsModal").hide());
-  $(window).on("click", e => {
-    if ($(e.target).is("#detailsModal")) $("#detailsModal").hide();
+    // Get ISO week number
+    function getWeekNumber(dt) {
+      const onejan = new Date(dt.getFullYear(),0,1);
+      const dayOfYear = ((dt - onejan + 86400000)/86400000);
+      return Math.ceil((dayOfYear + onejan.getDay() + 1)/7);
+    }
+
+    function initDataTable(selector, data, columns, opts = {}) {
+      if ($.fn.dataTable.isDataTable(selector)) {
+        $(selector).DataTable().destroy();
+        $(selector).empty();
+      }
+
+      $(selector).DataTable({
+        data: data,
+        columns: columns.map(title => ({ title })),
+        responsive: true,
+        scrollY: "400px",
+        scrollCollapse: true,
+        paging: true,
+        info: false,
+        order: opts.shiftOrder ? [[0, "asc"], [1, "asc"]] : [],
+        columnDefs: opts.shiftOrder
+          ? [{ targets: 1, orderDataType: "shift-order" }]
+          : [],
+        dom: '<"top-wrapper"l f>rt<"bottom-wrapper"p>',
+        initComplete: function () {
+          $(`${selector}_filter input`).attr("placeholder", "Search...").addClass("custom-search");
+        }
+      });
+    }
+
+    $(".close-modal").on("click", () => $("#detailsModal").hide());
+    $(window).on("click", e => {
+      if ($(e.target).is("#detailsModal")) $("#detailsModal").hide();
+    });
   });
-});
-
 }
