@@ -108,7 +108,7 @@ initDataTable("#dataTable", tableData, [
   "Role",
   "Assigned User",
   "Hours Worked",
-  "Hours in Day" // New column
+  "Hours in Shifts" // New column
 ], { shiftOrder: true });
 
       // === User Summary Table ===
