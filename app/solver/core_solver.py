@@ -148,7 +148,6 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
             if (r.get("IsWeekend") or r.get("IsHoliday")) and wishes.get("PreferWorkingOnWeekendOrPublicHoliday",False):
                 score += WEIGHTS["weekend_holiday_bonus"]
 
-            # Low hours boost
             weekly_hours = uobj.get("WeeklyHoursLimit") or uobj["Contract"].get("WeeklyHoursLimit") or company_rules.get("MaxWeeklyHours",40)
             score += weekly_hours*WEIGHTS.get("low_hours_boost_unit",0)
 
@@ -232,14 +231,14 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
     solver.parameters.random_seed=RANDOM_SEED
     status=solver.Solve(model)
 
-    # --- Prepare output with tasks ---
+    # --- Prepare output with all tasks per assigned user ---
     sorted_routines = sorted(routines_expanded, key=lambda x: parse_date(x["RoutineDate"]))
     assignments = []
     for r in sorted_routines:
         rid = r["RID"]
         assigned_user = None
 
-        # Gather all tasks in this routine
+        # Gather all tasks for this shift and role
         tasks_for_routine = [t for t in routines_expanded
                              if t["RoutineDate"] == r["RoutineDate"]
                              and t["Shift"] == r["Shift"]
@@ -250,17 +249,12 @@ def solve_schedule(data: dict, time_limit_seconds: int = TIME_LIMIT_DEFAULT):
             for uid in eligible.get(rid, []):
                 if solver.Value(x.get((uid, rid), 0)) == 1:
                     uobj = next(u for u in users if u["UserID"] == uid)
-                    selected_tasks = []
-                    total_hours = 0
-                    for t in tasks_for_routine:
-                        if total_hours + t["Hours"] <= HOURS_PER_SHIFT:
-                            selected_tasks.append({"Task": t["Task"], "Hours": t["Hours"]})
-                            total_hours += t["Hours"]
+                    total_hours = sum(t["Hours"] for t in tasks_for_routine)
                     assigned_user = {
                         "UserID": uobj["UserID"],
                         "Name": uobj.get("Name"),
                         "Hours": HOURS_PER_SHIFT,
-                        "Tasks": selected_tasks,
+                        "Tasks": [{"Task": t["Task"], "Hours": t["Hours"]} for t in tasks_for_routine],
                         "TotalHours": total_hours
                     }
                     break
